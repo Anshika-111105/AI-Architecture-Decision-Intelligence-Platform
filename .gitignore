@@ -58,3 +58,5 @@ Thumbs.db
 *.h5
 *.pkl
 mlruns/
+# The frontend has a source folder named lib/ (src/lib/api.ts); do not ignore it.
+!apps/frontend/src/lib/
