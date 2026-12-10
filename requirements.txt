@@ -7,3 +7,4 @@ PyYAML
 pytest
 xgboost
 mlflow
+simpy
