@@ -1,5 +1,8 @@
 import { http, HttpResponse } from 'msw'
 import type { RequirementAnalysisResponse } from '../types/analysis'
+import { mockAdvise } from './advisor'
+import { MOCK_RUNS } from './experiments'
+import { MOCK_VALIDATION } from './validation'
 import { EXPLAIN_TARGETS, type ExplainTarget, type Scenario, type WhatIfResponse, type Weights } from '../types/proposed'
 import { mockExplanation } from './explanations'
 import { MOCK_PREDICTIONS } from './predictions'
@@ -57,4 +60,14 @@ export const handlers = [
     const body: WhatIfResponse = { scenario, predictions: mockWhatIfPredictions(scenario), data_origin: 'simulated' }
     return HttpResponse.json(body)
   }),
+
+  http.post('/api/v1/advisor', async ({ request }) => {
+    const { question } = (await request.json()) as { question?: string }
+    if (!question || question.trim().length < 3) return HttpResponse.json({ detail: 'Question is too short' }, { status: 422 })
+    return HttpResponse.json(mockAdvise(question))
+  }),
+
+  http.get('/api/v1/experiments', () => HttpResponse.json(MOCK_RUNS)),
+
+  http.get('/api/v1/validation', () => HttpResponse.json(MOCK_VALIDATION)),
 ]

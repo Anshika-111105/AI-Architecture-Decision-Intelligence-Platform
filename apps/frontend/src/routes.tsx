@@ -8,6 +8,9 @@ import ArchitectureComparison from './pages/ArchitectureComparison'
 import RecommendationView from './pages/RecommendationView'
 import ShapExplanation from './pages/ShapExplanation'
 import WhatIfAnalysis from './pages/WhatIfAnalysis'
+import RagAdvisor from './pages/RagAdvisor'
+import ExperimentHistory from './pages/ExperimentHistory'
+import ModelValidation from './pages/ModelValidation'
 import PlaceholderPage from './components/PlaceholderPage'
 
 export interface AppRoute {
@@ -32,7 +35,7 @@ export const appRoutes: AppRoute[] = [
   { path: '/what-if', label: 'What-If Analysis', element: <WhatIfAnalysis /> },
   { path: '/recommendations', label: 'Recommendation View', element: <RecommendationView /> },
   { path: '/explanations', label: 'SHAP Explanation', element: <ShapExplanation /> },
-  { path: '/advisor', label: 'RAG / LLM Advisor', element: todo('RAG / LLM Advisor', 'Evidence-grounded explanation with citations.') },
-  { path: '/experiments', label: 'Experiment History', element: todo('Experiment History', 'Past experiments and runs.') },
-  { path: '/validation', label: 'Model / Validation Results', element: todo('Model / Validation Results', 'Model quality and prediction-vs-observation checks.') },
+    { path: '/advisor', label: 'RAG / LLM Advisor', element: <RagAdvisor /> },
+  { path: '/experiments', label: 'Experiment History', element: <ExperimentHistory /> },
+  { path: '/validation', label: 'Model / Validation Results', element: <ModelValidation /> },
 ]
