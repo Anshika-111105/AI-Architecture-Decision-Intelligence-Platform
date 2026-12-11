@@ -1,0 +1,123 @@
+{
+  "evaluation_run_id": "p10eval_c0efce23",
+  "executed_at": "2026-12-11T10:35:28.825687+00:00",
+  "dataset_version": "v1.0_clean",
+  "dataset_fingerprint": "d0f69a141e6bf9f3b642c644bc3feb33badb5eb4b99ada752d7c8e5a4cb11d50",
+  "feature_schema_version": "1.0.0",
+  "encoder_version": "phase6_ordinal_v1",
+  "model_candidate_versions": {
+    "linear_regression": "sklearn_LinearRegression",
+    "random_forest": "sklearn_RandomForestRegressor",
+    "gradient_boosting": "sklearn_GradientBoostingRegressor",
+    "xgboost": "xgboost_baseline",
+    "xgboost_optimized": "phase9_tuned_xgboost"
+  },
+  "model_artifact_identities": {
+    "latency": {
+      "phase9_experiment_id": "exp_latency_optuna_9da1decf",
+      "baseline_model": "xgboost_baseline",
+      "optimized_model": "xgboost_optuna_exp_latency_optuna_9da1decf"
+    },
+    "throughput": {
+      "phase9_experiment_id": "exp_throughput_optuna_abc41487",
+      "baseline_model": "xgboost_baseline",
+      "optimized_model": "xgboost_optuna_exp_throughput_optuna_abc41487"
+    },
+    "cost": {
+      "phase9_experiment_id": "exp_cost_optuna_f40ea762",
+      "baseline_model": "xgboost_baseline",
+      "optimized_model": "xgboost_optuna_exp_cost_optuna_f40ea762"
+    },
+    "cpu": {
+      "phase9_experiment_id": "exp_cpu_optuna_9fb8aafa",
+      "baseline_model": "xgboost_baseline",
+      "optimized_model": "xgboost_optuna_exp_cpu_optuna_9fb8aafa"
+    },
+    "memory": {
+      "phase9_experiment_id": "exp_memory_optuna_582af62f",
+      "baseline_model": "xgboost_baseline",
+      "optimized_model": "xgboost_optuna_exp_memory_optuna_582af62f"
+    },
+    "scalability": {
+      "phase9_experiment_id": "exp_scalability_optuna_7cb1eb01",
+      "baseline_model": "xgboost_baseline",
+      "optimized_model": "xgboost_optuna_exp_scalability_optuna_7cb1eb01"
+    },
+    "reliability": {
+      "phase9_experiment_id": "exp_reliability_optuna_a994c27a",
+      "baseline_model": "xgboost_baseline",
+      "optimized_model": "xgboost_optuna_exp_reliability_optuna_a994c27a"
+    }
+  },
+  "random_seed": 42,
+  "split_scenario": "unseen_architectures",
+  "evaluation_scenario": "simulation_only",
+  "cv_config": {
+    "cv_folds": 3,
+    "fast_mode": false,
+    "comparable_std_multiplier": 0.5
+  },
+  "fold_identifiers": [
+    0,
+    1,
+    2
+  ],
+  "grouping_config": {
+    "grouping_strategy": "group_by_composite_architecture_key",
+    "group_key_column": "architecture_id+_derived_arch_config_hash",
+    "leakage_status": "PASSED",
+    "group_counts": {
+      "train": 24,
+      "val": 6,
+      "test": 6,
+      "total_unique": 36
+    }
+  },
+  "acceptance_policy_version": "1.0.0",
+  "selection_policy_version": "1.0.0",
+  "software_versions": {
+    "python": "3.13.1",
+    "xgboost": "3.4.1",
+    "optuna": "5.0.0",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.0.6",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "joblib": "1.6.0",
+    "pydantic": "2.14.1"
+  },
+  "mlflow_status": {
+    "enabled": true,
+    "logged": false,
+    "reason": "The filesystem tracking backend (e.g., './mlruns') is in maintenance mode and will not receive further updates. Please migrate to a database backend (e.g., 'sqlite:///mlflow.db') to access the latest MLflow features. The `mlflow migrate-filestore` tool migrates your existing data losslessly. See https://mlflow.org/docs/latest/self-hosting/migrate-from-file-store for migration guidance. If the filesystem backend is required for your workflow, set `MLFLOW_ALLOW_FILE_STORE=true` to opt out of this exception."
+  },
+  "source_provenance": {
+    "evaluation_scenario": "simulation_only",
+    "feasible": true,
+    "feasibility_reason": "",
+    "train_source_composition": {
+      "simulation": 240
+    },
+    "val_source_composition": {
+      "simulation": 60
+    },
+    "test_source_composition": {
+      "simulation": 60
+    },
+    "real_experiment_record_count": 0,
+    "simulation_record_count": 360,
+    "benchmark_record_count": 0,
+    "synthetic_fixture_record_count": 0,
+    "real_world_validation_possible": false,
+    "supports_real_world_generalization": false,
+    "domain_claim_scope": "simulation_domain_only",
+    "disclosures": [
+      "Scenario A (Simulation-Only): All training, validation, and test observations are simulation-generated. Reported metrics reflect simulation-domain accuracy only and MUST NOT be interpreted as real-world validation."
+    ]
+  },
+  "reproducibility_notes": [
+    "Seed=42 pinned across splitter, fold estimators (n_jobs=1), and comparison.",
+    "Every candidate model was evaluated on identical fold indices derived solely from development data.",
+    "Re-running Phase10EvaluationRunner with identical dataset_fingerprint, config, and Phase 9 best_params reproduces CV & selection outputs deterministically on the same runtime."
+  ]
+}

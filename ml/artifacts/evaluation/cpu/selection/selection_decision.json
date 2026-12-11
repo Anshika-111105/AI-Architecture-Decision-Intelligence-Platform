@@ -1,0 +1,47 @@
+{
+  "target_name": "cpu",
+  "target_col": "cpu",
+  "unit": "percentage [0, 100]",
+  "selection_status": "PENDING_APPROVAL",
+  "selected_model": "xgboost_optimized",
+  "next_best_model": "random_forest",
+  "acceptance_status": "PENDING_TEAM_APPROVAL",
+  "primary_metric": "mae",
+  "primary_cv_mean": 9.8505,
+  "primary_cv_std": 3.0892,
+  "secondary_metrics_summary": {
+    "mae_cv_mean": 9.8505,
+    "mae_cv_std": 3.0892,
+    "rmse_cv_mean": 15.4754,
+    "rmse_cv_std": 3.9554,
+    "r2_cv_mean": 0.7423,
+    "r2_cv_std": 0.1724,
+    "mape_cv_mean": 21.1096,
+    "oof_wape_pct": 14.9895,
+    "oof_smape_pct": 18.8339
+  },
+  "stability_findings": [
+    "Completed 3/3 identical grouped/temporal CV folds.",
+    "CV R² mean=0.7423 (std=0.1724, range=[0.5484, 0.8783])."
+  ],
+  "inference_ms_per_sample": 0.223447,
+  "fit_time_sec": 1.2315,
+  "simplicity_rank": 5,
+  "explainability_compatibility": {
+    "shap_compatible": true,
+    "recommended_explainer": "shap.TreeExplainer",
+    "shap_implemented_in_repo": false,
+    "interpretability_tier": "high_tree_boosting"
+  },
+  "comparison_with_next_best": "vs random_forest: xgboost_optimized improved average mae over random_forest (+0.5671 percentage [0, 100]), but within fold-to-fold std (0.7609).",
+  "selection_justification": "Selected 'xgboost_optimized' (lowest/parsimonious mae: mean=9.8505 percentage [0, 100], CV R²=0.7423 +/- 0.1724, predict=0.2234 ms/sample). Next-best comparison (vs random_forest: xgboost_optimized improved average mae over random_forest (+0.5671 percentage [0, 100]), but within fold-to-fold std (0.7609).).",
+  "known_limitations": [
+    "Team approval pending for practical unit / interactive latency thresholds: ['max_mae_practical', 'max_rmse_practical', 'max_inference_ms_per_sample'].",
+    "CV mean R²=0.7423 meets conditional floor (0.45) but is below strict threshold (0.75).",
+    "Explainability note: compatibility recorded (`shap_implemented_in_repo=False`; SHAP module is a later-phase dependency)."
+  ],
+  "final_test_status": "PENDING_FRESH_UNSEEN_DATA (EXISTING_HOLD_COMPROMISED)",
+  "final_test_metrics": null,
+  "final_test_residuals": null,
+  "final_source_test_metrics": {}
+}

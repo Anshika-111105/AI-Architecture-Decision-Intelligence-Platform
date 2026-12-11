@@ -1,0 +1,1444 @@
+{
+  "target_name": "cost",
+  "target_col": "monthly_cost",
+  "unit": "USD/month",
+  "primary_metric": "mae",
+  "cv_strategy": "GroupKFold(n_splits=3, group=architecture_id+_derived_arch_config_hash)",
+  "n_folds": 3,
+  "comparison_incomplete": false,
+  "incomplete_reasons": [],
+  "candidates": {
+    "linear_regression": {
+      "target_name": "cost",
+      "target_col": "monthly_cost",
+      "unit": "USD/month",
+      "model_name": "linear_regression",
+      "cv_strategy": "GroupKFold(n_splits=3, group=architecture_id+_derived_arch_config_hash)",
+      "n_folds_requested": 3,
+      "n_folds_completed": 3,
+      "n_folds_failed": 0,
+      "incomplete_cv": false,
+      "fold_records": [
+        {
+          "fold_id": 0,
+          "model_name": "linear_regression",
+          "status": "COMPLETE",
+          "train_samples": 160,
+          "val_samples": 80,
+          "train_groups": 16,
+          "val_groups": 8,
+          "mae": 235.2309,
+          "rmse": 348.5288,
+          "r2": 0.9621,
+          "wape_pct": 11.0108,
+          "smape_pct": 21.173,
+          "mape_pct": 16.9107,
+          "mape_defined": true,
+          "fit_time_sec": 0.0471,
+          "predict_time_ms_per_sample": 0.365865,
+          "error_message": null
+        },
+        {
+          "fold_id": 1,
+          "model_name": "linear_regression",
+          "status": "COMPLETE",
+          "train_samples": 160,
+          "val_samples": 80,
+          "train_groups": 16,
+          "val_groups": 8,
+          "mae": 424.971,
+          "rmse": 563.0819,
+          "r2": 0.7392,
+          "wape_pct": 35.4461,
+          "smape_pct": 43.5533,
+          "mape_pct": 63.298,
+          "mape_defined": true,
+          "fit_time_sec": 0.0435,
+          "predict_time_ms_per_sample": 0.274751,
+          "error_message": null
+        },
+        {
+          "fold_id": 2,
+          "model_name": "linear_regression",
+          "status": "COMPLETE",
+          "train_samples": 160,
+          "val_samples": 80,
+          "train_groups": 16,
+          "val_groups": 8,
+          "mae": 162.4181,
+          "rmse": 204.9167,
+          "r2": 0.9815,
+          "wape_pct": 9.4679,
+          "smape_pct": 13.8577,
+          "mape_pct": 13.6695,
+          "mape_defined": true,
+          "fit_time_sec": 0.0453,
+          "predict_time_ms_per_sample": 0.236772,
+          "error_message": null
+        }
+      ],
+      "mae_stats": {
+        "mean": 274.2067,
+        "std": 135.5464,
+        "min": 162.4181,
+        "max": 424.971,
+        "median": 235.2309
+      },
+      "rmse_stats": {
+        "mean": 372.1758,
+        "std": 180.2497,
+        "min": 204.9167,
+        "max": 563.0819,
+        "median": 348.5288
+      },
+      "r2_stats": {
+        "mean": 0.8943,
+        "std": 0.1346,
+        "min": 0.7392,
+        "max": 0.9815,
+        "median": 0.9621
+      },
+      "mape_stats": {
+        "mean": 31.2927,
+        "std": 27.7647,
+        "min": 13.6695,
+        "max": 63.298,
+        "median": 16.9107
+      },
+      "mean_fit_time_sec": 0.0453,
+      "mean_predict_ms_per_sample": 0.292463,
+      "oof_residual_summary": {
+        "unit": "USD/month",
+        "mean_residual": 2.487,
+        "std_residual": 401.0471,
+        "median_residual": 21.8196,
+        "p95_abs_error": 903.0164,
+        "max_abs_error": 1328.0328,
+        "overprediction_pct": 55.83,
+        "underprediction_pct": 44.17,
+        "residual_skewness": 0.8401
+      },
+      "oof_overall_metrics": {
+        "n_samples": 240,
+        "unit": "USD/month",
+        "mae": 274.2066,
+        "rmse": 400.2184,
+        "r2": 0.9327,
+        "smape_pct": 26.1947,
+        "wape_pct": 16.2871,
+        "mape_pct": 31.2927,
+        "mape_defined": true,
+        "mape_omission_reason": null
+      },
+      "source_oof_metrics": {
+        "simulation": {
+          "n_samples": 240,
+          "unit": "USD/month",
+          "mae": 274.2066,
+          "rmse": 400.2184,
+          "r2": 0.9327,
+          "smape_pct": 26.1947,
+          "wape_pct": 16.2871,
+          "mape_pct": 31.2927,
+          "mape_defined": true,
+          "mape_omission_reason": null
+        }
+      },
+      "weak_segment_flags": [
+        "Weak segment architecture_pattern='event_driven': RMSE=659.7807 USD/month (>1.5x overall OOF RMSE=400.2184, n=60).",
+        "Weak segment outside_training_range='rps_above_train_max': RMSE=768.5976 USD/month (>1.5x overall OOF RMSE=400.2184, n=3)."
+      ],
+      "segment_metrics": {
+        "architecture_pattern": {
+          "event_driven": {
+            "n_samples": 60,
+            "unit": "USD/month",
+            "mae": 496.6349,
+            "rmse": 659.7807,
+            "r2": 0.8635,
+            "smape_pct": 27.5313,
+            "wape_pct": 19.6176,
+            "mape_pct": 35.6266,
+            "mape_defined": true,
+            "mape_omission_reason": null
+          },
+          "microservices": {
+            "n_samples": 30,
+            "unit": "USD/month",
+            "mae": 137.8926,
+            "rmse": 147.8909,
+            "r2": 0.814,
+            "smape_pct": 17.8378,
+            "wape_pct": 16.2382,
+            "mape_pct": 17.7502,
+            "mape_defined": true,
+            "mape_omission_reason": null
+          },
+          "modular_monolith": {
+            "n_samples": 20,
+            "unit": "USD/month",
+            "mae": 489.3153,
+            "rmse": 517.0715,
+            "r2": 0.8096,
+            "smape_pct": 51.8808,
+            "wape_pct": 33.6905,
+            "mape_pct": 72.9867,
+            "mape_defined": true,
+            "mape_omission_reason": null
+          },
+          "monolith": {
+            "n_samples": 70,
+            "unit": "USD/month",
+            "mae": 143.452,
+            "rmse": 199.193,
+            "r2": 0.1129,
+            "smape_pct": 36.5855,
+            "wape_pct": 33.7892,
+            "mape_pct": 40.8974,
+            "mape_defined": true,
+            "mape_omission_reason": null
+          },
+          "serverless": {
+            "n_samples": 60,
+            "unit": "USD/month",
+            "mae": 200.7796,
+            "rmse": 242.9835,
+            "r2": 0.9624,
+            "smape_pct": 8.3517,
+            "wape_pct": 7.174,
+            "mape_pct": 8.6269,
+            "mape_defined": true,
+            "mape_omission_reason": null
+          }
+        },
+        "workload_level": {
+          "low_under_1k_rps": {
+            "n_samples": 48,
+            "unit": "USD/month",
+            "mae": 261.6218,
+            "rmse": 402.0823,
+            "r2": 0.9368,
+            "smape_pct": 26.2979,
+            "wape_pct": 16.2046,
+            "mape_pct": 32.4805,
+            "mape_defined": true,
+            "mape_omission_reason": null
+          },
+          "medium_1k_to_10k_rps": {
+            "n_samples": 192,
+            "unit": "USD/month",
+            "mae": 277.3529,
+            "rmse": 399.7511,
+            "r2": 0.9315,
+            "smape_pct": 26.1688,
+            "wape_pct": 16.3067,
+            "mape_pct": 30.9958,
+            "mape_defined": true,
+            "mape_omission_reason": null
+          }
+        },
+        "outside_training_range": {
+          "rps_above_train_max": {
+            "n_samples": 3,
+            "unit": "USD/month",
+            "mae": 580.6936,
+            "rmse": 768.5976,
+            "r2": -5.8515,
+            "smape_pct": 57.7401,
+            "wape_pct": 94.1589,
+            "mape_pct": 89.7519,
+            "mape_defined": true,
+            "mape_omission_reason": null
+          }
+        },
+        "source_classification": {
+          "simulation": {
+            "n_samples": 240,
+            "unit": "USD/month",
+            "mae": 274.2066,
+            "rmse": 400.2184,
+            "r2": 0.9327,
+            "smape_pct": 26.1947,
+            "wape_pct": 16.2871,
+            "mape_pct": 31.2927,
+            "mape_defined": true,
+            "mape_omission_reason": null
+          }
+        },
+        "worst_case": {
+          "max_abs_error": 1328.0328,
+          "y_true": 973.28,
+          "y_pred": 2301.3128,
+          "unit": "USD/month",
+          "architecture_id": "arch_048",
+          "architecture_pattern": "event_driven",
+          "rps": 4342.1,
+          "workload_id": "wl_0228"
+        }
+      }
+    },
+    "random_forest": {
+      "target_name": "cost",
+      "target_col": "monthly_cost",
+      "unit": "USD/month",
+      "model_name": "random_forest",
+      "cv_strategy": "GroupKFold(n_splits=3, group=architecture_id+_derived_arch_config_hash)",
+      "n_folds_requested": 3,
+      "n_folds_completed": 3,
+      "n_folds_failed": 0,
+      "incomplete_cv": false,
+      "fold_records": [
+        {
+          "fold_id": 0,
+          "model_name": "random_forest",
+          "status": "COMPLETE",
+          "train_samples": 160,
+          "val_samples": 80,
+          "train_groups": 16,
+          "val_groups": 8,
+          "mae": 582.0075,
+          "rmse": 819.5105,
+          "r2": 0.7904,
+          "wape_pct": 27.2429,
+          "smape_pct": 27.6658,
+          "mape_pct": 25.7531,
+          "mape_defined": true,
+          "fit_time_sec": 0.5647,
+          "predict_time_ms_per_sample": 0.54649,
+          "error_message": null
+        },
+        {
+          "fold_id": 1,
+          "model_name": "random_forest",
+          "status": "COMPLETE",
+          "train_samples": 160,
+          "val_samples": 80,
+          "train_groups": 16,
+          "val_groups": 8,
+          "mae": 362.0607,
+          "rmse": 521.4096,
+          "r2": 0.7764,
+          "wape_pct": 30.1988,
+          "smape_pct": 25.1345,
+          "mape_pct": 32.8417,
+          "mape_defined": true,
+          "fit_time_sec": 0.4533,
+          "predict_time_ms_per_sample": 0.861326,
+          "error_message": null
+        },
+        {
+          "fold_id": 2,
+          "model_name": "random_forest",
+          "status": "COMPLETE",
+          "train_samples": 160,
+          "val_samples": 80,
+          "train_groups": 16,
+          "val_groups": 8,
+          "mae": 433.7761,
+          "rmse": 633.3282,
+          "r2": 0.8237,
+          "wape_pct": 25.2864,
+          "smape_pct": 27.0707,
+          "mape_pct": 30.1381,
+          "mape_defined": true,
+          "fit_time_sec": 0.5319,
+          "predict_time_ms_per_sample": 0.511137,
+          "error_message": null
+        }
+      ],
+      "mae_stats": {
+        "mean": 459.2814,
+        "std": 112.1697,
+        "min": 362.0607,
+        "max": 582.0075,
+        "median": 433.7761
+      },
+      "rmse_stats": {
+        "mean": 658.0828,
+        "std": 150.5843,
+        "min": 521.4096,
+        "max": 819.5105,
+        "median": 633.3282
+      },
+      "r2_stats": {
+        "mean": 0.7968,
+        "std": 0.0243,
+        "min": 0.7764,
+        "max": 0.8237,
+        "median": 0.7904
+      },
+      "mape_stats": {
+        "mean": 29.5776,
+        "std": 3.5774,
+        "min": 25.7531,
+        "max": 32.8417,
+        "median": 30.1381
+      },
+      "mean_fit_time_sec": 0.5167,
+      "mean_predict_ms_per_sample": 0.639651,
+      "oof_residual_summary": {
+        "unit": "USD/month",
+        "mean_residual": -17.0218,
+        "std_residual": 670.6522,
+        "median_residual": -13.9426,
+        "p95_abs_error": 1385.7887,
+        "max_abs_error": 1616.9176,
+        "overprediction_pct": 45.83,
+        "underprediction_pct": 54.17,
+        "residual_skewness": -0.0426
+      },
+      "oof_overall_metrics": {
+        "n_samples": 240,
+        "unit": "USD/month",
+        "mae": 459.2814,
+        "rmse": 669.4699,
+        "r2": 0.8116,
+        "smape_pct": 26.6237,
+        "wape_pct": 27.28,
+        "mape_pct": 29.5776,
+        "mape_defined": true,
+        "mape_omission_reason": null
+      },
+      "source_oof_metrics": {
+        "simulation": {
+          "n_samples": 240,
+          "unit": "USD/month",
+          "mae": 459.2814,
+          "rmse": 669.4699,
+          "r2": 0.8116,
+          "smape_pct": 26.6237,
+          "wape_pct": 27.28,
+          "mape_pct": 29.5776,
+          "mape_defined": true,
+          "mape_omission_reason": null
+        }
+      },
+      "weak_segment_flags": [],
+      "segment_metrics": {
+        "architecture_pattern": {
+          "event_driven": {
+            "n_samples": 60,
+            "unit": "USD/month",
+            "mae": 720.793,
+            "rmse": 941.7078,
+            "r2": 0.722,
+            "smape_pct": 28.8361,
+            "wape_pct": 28.4721,
+            "mape_pct": 33.4423,
+            "mape_defined": true,
+            "mape_omission_reason": null
+          },
+          "microservices": {
+            "n_samples": 30,
+            "unit": "USD/month",
+            "mae": 368.5391,
+            "rmse": 446.3006,
+            "r2": -0.6935,
+            "smape_pct": 35.1297,
+            "wape_pct": 43.3991,
+            "mape_pct": 39.3926,
+            "mape_defined": true,
+            "mape_omission_reason": null
+          },
+          "modular_monolith": {
+            "n_samples": 20,
+            "unit": "USD/month",
+            "mae": 230.4635,
+            "rmse": 315.7769,
+            "r2": 0.929,
+            "smape_pct": 12.2981,
+            "wape_pct": 15.8679,
+            "mape_pct": 11.4184,
+            "mape_defined": true,
+            "mape_omission_reason": null
+          },
+          "monolith": {
+            "n_samples": 70,
+            "unit": "USD/month",
+            "mae": 100.5339,
+            "rmse": 135.3268,
+            "r2": 0.5905,
+            "smape_pct": 25.1065,
+            "wape_pct": 23.6801,
+            "mape_pct": 25.9179,
+            "mape_defined": true,
+            "mape_omission_reason": null
+          },
+          "serverless": {
+            "n_samples": 60,
+            "unit": "USD/month",
+            "mae": 737.9525,
+            "rmse": 867.0354,
+            "r2": 0.5208,
+            "smape_pct": 26.7035,
+            "wape_pct": 26.3675,
+            "mape_pct": 31.1283,
+            "mape_defined": true,
+            "mape_omission_reason": null
+          }
+        },
+        "workload_level": {
+          "low_under_1k_rps": {
+            "n_samples": 48,
+            "unit": "USD/month",
+            "mae": 426.7276,
+            "rmse": 617.7781,
+            "r2": 0.8508,
+            "smape_pct": 26.9881,
+            "wape_pct": 26.4312,
+            "mape_pct": 31.1169,
+            "mape_defined": true,
+            "mape_omission_reason": null
+          },
+          "medium_1k_to_10k_rps": {
+            "n_samples": 192,
+            "unit": "USD/month",
+            "mae": 467.4199,
+            "rmse": 681.7808,
+            "r2": 0.8007,
+            "smape_pct": 26.5326,
+            "wape_pct": 27.4815,
+            "mape_pct": 29.1928,
+            "mape_defined": true,
+            "mape_omission_reason": null
+          }
+        },
+        "outside_training_range": {
+          "rps_above_train_max": {
+            "n_samples": 3,
+            "unit": "USD/month",
+            "mae": 474.8312,
+            "rmse": 675.2285,
+            "r2": -4.288,
+            "smape_pct": 39.5043,
+            "wape_pct": 76.9934,
+            "mape_pct": 56.0834,
+            "mape_defined": true,
+            "mape_omission_reason": null
+          }
+        },
+        "source_classification": {
+          "simulation": {
+            "n_samples": 240,
+            "unit": "USD/month",
+            "mae": 459.2814,
+            "rmse": 669.4699,
+            "r2": 0.8116,
+            "smape_pct": 26.6237,
+            "wape_pct": 27.28,
+            "mape_pct": 29.5776,
+            "mape_defined": true,
+            "mape_omission_reason": null
+          }
+        },
+        "worst_case": {
+          "max_abs_error": 1616.9176,
+          "y_true": 3589.52,
+          "y_pred": 1972.6024,
+          "unit": "USD/month",
+          "architecture_id": "arch_049",
+          "architecture_pattern": "event_driven",
+          "rps": 2164.7,
+          "workload_id": "wl_0529"
+        }
+      }
+    },
+    "gradient_boosting": {
+      "target_name": "cost",
+      "target_col": "monthly_cost",
+      "unit": "USD/month",
+      "model_name": "gradient_boosting",
+      "cv_strategy": "GroupKFold(n_splits=3, group=architecture_id+_derived_arch_config_hash)",
+      "n_folds_requested": 3,
+      "n_folds_completed": 3,
+      "n_folds_failed": 0,
+      "incomplete_cv": false,
+      "fold_records": [
+        {
+          "fold_id": 0,
+          "model_name": "gradient_boosting",
+          "status": "COMPLETE",
+          "train_samples": 160,
+          "val_samples": 80,
+          "train_groups": 16,
+          "val_groups": 8,
+          "mae": 580.4401,
+          "rmse": 798.0693,
+          "r2": 0.8013,
+          "wape_pct": 27.1695,
+          "smape_pct": 29.6289,
+          "mape_pct": 28.171,
+          "mape_defined": true,
+          "fit_time_sec": 0.3694,
+          "predict_time_ms_per_sample": 0.245044,
+          "error_message": null
+        },
+        {
+          "fold_id": 1,
+          "model_name": "gradient_boosting",
+          "status": "COMPLETE",
+          "train_samples": 160,
+          "val_samples": 80,
+          "train_groups": 16,
+          "val_groups": 8,
+          "mae": 499.5325,
+          "rmse": 702.5226,
+          "r2": 0.594,
+          "wape_pct": 41.6651,
+          "smape_pct": 32.1885,
+          "mape_pct": 43.8292,
+          "mape_defined": true,
+          "fit_time_sec": 0.3773,
+          "predict_time_ms_per_sample": 0.216918,
+          "error_message": null
+        },
+        {
+          "fold_id": 2,
+          "model_name": "gradient_boosting",
+          "status": "COMPLETE",
+          "train_samples": 160,
+          "val_samples": 80,
+          "train_groups": 16,
+          "val_groups": 8,
+          "mae": 473.5092,
+          "rmse": 671.2802,
+          "r2": 0.802,
+          "wape_pct": 27.6026,
+          "smape_pct": 29.2741,
+          "mape_pct": 32.1565,
+          "mape_defined": true,
+          "fit_time_sec": 0.3201,
+          "predict_time_ms_per_sample": 0.293894,
+          "error_message": null
+        }
+      ],
+      "mae_stats": {
+        "mean": 517.8273,
+        "std": 55.7636,
+        "min": 473.5092,
+        "max": 580.4401,
+        "median": 499.5325
+      },
+      "rmse_stats": {
+        "mean": 723.9574,
+        "std": 66.0565,
+        "min": 671.2802,
+        "max": 798.0693,
+        "median": 702.5226
+      },
+      "r2_stats": {
+        "mean": 0.7324,
+        "std": 0.1199,
+        "min": 0.594,
+        "max": 0.802,
+        "median": 0.8013
+      },
+      "mape_stats": {
+        "mean": 34.7189,
+        "std": 8.1375,
+        "min": 28.171,
+        "max": 43.8292,
+        "median": 32.1565
+      },
+      "mean_fit_time_sec": 0.3556,
+      "mean_predict_ms_per_sample": 0.251952,
+      "oof_residual_summary": {
+        "unit": "USD/month",
+        "mean_residual": -7.4903,
+        "std_residual": 727.4421,
+        "median_residual": -4.9801,
+        "p95_abs_error": 1370.4764,
+        "max_abs_error": 1454.3711,
+        "overprediction_pct": 48.33,
+        "underprediction_pct": 51.67,
+        "residual_skewness": 0.2207
+      },
+      "oof_overall_metrics": {
+        "n_samples": 240,
+        "unit": "USD/month",
+        "mae": 517.8273,
+        "rmse": 725.9637,
+        "r2": 0.7785,
+        "smape_pct": 30.3639,
+        "wape_pct": 30.7575,
+        "mape_pct": 34.7189,
+        "mape_defined": true,
+        "mape_omission_reason": null
+      },
+      "source_oof_metrics": {
+        "simulation": {
+          "n_samples": 240,
+          "unit": "USD/month",
+          "mae": 517.8273,
+          "rmse": 725.9637,
+          "r2": 0.7785,
+          "smape_pct": 30.3639,
+          "wape_pct": 30.7575,
+          "mape_pct": 34.7189,
+          "mape_defined": true,
+          "mape_omission_reason": null
+        }
+      },
+      "weak_segment_flags": [],
+      "segment_metrics": {
+        "architecture_pattern": {
+          "event_driven": {
+            "n_samples": 60,
+            "unit": "USD/month",
+            "mae": 751.1486,
+            "rmse": 932.4813,
+            "r2": 0.7274,
+            "smape_pct": 31.9622,
+            "wape_pct": 29.6711,
+            "mape_pct": 39.1517,
+            "mape_defined": true,
+            "mape_omission_reason": null
+          },
+          "microservices": {
+            "n_samples": 30,
+            "unit": "USD/month",
+            "mae": 521.8155,
+            "rmse": 668.4377,
+            "r2": -2.7989,
+            "smape_pct": 44.7534,
+            "wape_pct": 61.4489,
+            "mape_pct": 55.4441,
+            "mape_defined": true,
+            "mape_omission_reason": null
+          },
+          "modular_monolith": {
+            "n_samples": 20,
+            "unit": "USD/month",
+            "mae": 408.3835,
+            "rmse": 573.6635,
+            "r2": 0.7657,
+            "smape_pct": 19.4675,
+            "wape_pct": 28.1181,
+            "mape_pct": 16.6955,
+            "mape_defined": true,
+            "mape_omission_reason": null
+          },
+          "monolith": {
+            "n_samples": 70,
+            "unit": "USD/month",
+            "mae": 108.6007,
+            "rmse": 137.6555,
+            "r2": 0.5763,
+            "smape_pct": 26.72,
+            "wape_pct": 25.5802,
+            "mape_pct": 27.2879,
+            "mape_defined": true,
+            "mape_omission_reason": null
+          },
+          "serverless": {
+            "n_samples": 60,
+            "unit": "USD/month",
+            "mae": 796.424,
+            "rmse": 939.8741,
+            "r2": 0.4369,
+            "smape_pct": 29.4541,
+            "wape_pct": 28.4568,
+            "mape_pct": 34.6007,
+            "mape_defined": true,
+            "mape_omission_reason": null
+          }
+        },
+        "workload_level": {
+          "low_under_1k_rps": {
+            "n_samples": 48,
+            "unit": "USD/month",
+            "mae": 487.4831,
+            "rmse": 701.9955,
+            "r2": 0.8073,
+            "smape_pct": 30.3657,
+            "wape_pct": 30.1943,
+            "mape_pct": 36.2479,
+            "mape_defined": true,
+            "mape_omission_reason": null
+          },
+          "medium_1k_to_10k_rps": {
+            "n_samples": 192,
+            "unit": "USD/month",
+            "mae": 525.4133,
+            "rmse": 731.8331,
+            "r2": 0.7704,
+            "smape_pct": 30.3634,
+            "wape_pct": 30.8911,
+            "mape_pct": 34.3366,
+            "mape_defined": true,
+            "mape_omission_reason": null
+          }
+        },
+        "outside_training_range": {
+          "rps_above_train_max": {
+            "n_samples": 3,
+            "unit": "USD/month",
+            "mae": 569.8948,
+            "rmse": 805.7832,
+            "r2": -6.5305,
+            "smape_pct": 43.1546,
+            "wape_pct": 92.4079,
+            "mape_pct": 66.2462,
+            "mape_defined": true,
+            "mape_omission_reason": null
+          }
+        },
+        "source_classification": {
+          "simulation": {
+            "n_samples": 240,
+            "unit": "USD/month",
+            "mae": 517.8273,
+            "rmse": 725.9637,
+            "r2": 0.7785,
+            "smape_pct": 30.3639,
+            "wape_pct": 30.7575,
+            "mape_pct": 34.7189,
+            "mape_defined": true,
+            "mape_omission_reason": null
+          }
+        },
+        "worst_case": {
+          "max_abs_error": 1454.3711,
+          "y_true": 5673.85,
+          "y_pred": 4219.4789,
+          "unit": "USD/month",
+          "architecture_id": "arch_033",
+          "architecture_pattern": "event_driven",
+          "rps": 3995.2,
+          "workload_id": "wl_0093"
+        }
+      }
+    },
+    "xgboost": {
+      "target_name": "cost",
+      "target_col": "monthly_cost",
+      "unit": "USD/month",
+      "model_name": "xgboost",
+      "cv_strategy": "GroupKFold(n_splits=3, group=architecture_id+_derived_arch_config_hash)",
+      "n_folds_requested": 3,
+      "n_folds_completed": 3,
+      "n_folds_failed": 0,
+      "incomplete_cv": false,
+      "fold_records": [
+        {
+          "fold_id": 0,
+          "model_name": "xgboost",
+          "status": "COMPLETE",
+          "train_samples": 160,
+          "val_samples": 80,
+          "train_groups": 16,
+          "val_groups": 8,
+          "mae": 631.2129,
+          "rmse": 897.6464,
+          "r2": 0.7486,
+          "wape_pct": 29.5461,
+          "smape_pct": 37.076,
+          "mape_pct": 32.8397,
+          "mape_defined": true,
+          "fit_time_sec": 1.6246,
+          "predict_time_ms_per_sample": 0.406336,
+          "error_message": null
+        },
+        {
+          "fold_id": 1,
+          "model_name": "xgboost",
+          "status": "COMPLETE",
+          "train_samples": 160,
+          "val_samples": 80,
+          "train_groups": 16,
+          "val_groups": 8,
+          "mae": 723.8456,
+          "rmse": 1062.1118,
+          "r2": 0.072,
+          "wape_pct": 60.3746,
+          "smape_pct": 42.9237,
+          "mape_pct": 66.8318,
+          "mape_defined": true,
+          "fit_time_sec": 1.7704,
+          "predict_time_ms_per_sample": 0.375971,
+          "error_message": null
+        },
+        {
+          "fold_id": 2,
+          "model_name": "xgboost",
+          "status": "COMPLETE",
+          "train_samples": 160,
+          "val_samples": 80,
+          "train_groups": 16,
+          "val_groups": 8,
+          "mae": 518.2448,
+          "rmse": 697.8758,
+          "r2": 0.786,
+          "wape_pct": 30.2104,
+          "smape_pct": 39.9043,
+          "mape_pct": 54.3653,
+          "mape_defined": true,
+          "fit_time_sec": 1.3697,
+          "predict_time_ms_per_sample": 0.505224,
+          "error_message": null
+        }
+      ],
+      "mae_stats": {
+        "mean": 624.4344,
+        "std": 102.9679,
+        "min": 518.2448,
+        "max": 723.8456,
+        "median": 631.2129
+      },
+      "rmse_stats": {
+        "mean": 885.878,
+        "std": 182.403,
+        "min": 697.8758,
+        "max": 1062.1118,
+        "median": 897.6464
+      },
+      "r2_stats": {
+        "mean": 0.5355,
+        "std": 0.4019,
+        "min": 0.072,
+        "max": 0.786,
+        "median": 0.7486
+      },
+      "mape_stats": {
+        "mean": 51.3456,
+        "std": 17.1961,
+        "min": 32.8397,
+        "max": 66.8318,
+        "median": 54.3653
+      },
+      "mean_fit_time_sec": 1.5882,
+      "mean_predict_ms_per_sample": 0.429177,
+      "oof_residual_summary": {
+        "unit": "USD/month",
+        "mean_residual": -128.186,
+        "std_residual": 890.975,
+        "median_residual": -47.9197,
+        "p95_abs_error": 2074.6524,
+        "max_abs_error": 2537.6683,
+        "overprediction_pct": 40.0,
+        "underprediction_pct": 60.0,
+        "residual_skewness": 0.5701
+      },
+      "oof_overall_metrics": {
+        "n_samples": 240,
+        "unit": "USD/month",
+        "mae": 624.4344,
+        "rmse": 898.3097,
+        "r2": 0.6608,
+        "smape_pct": 39.968,
+        "wape_pct": 37.0896,
+        "mape_pct": 51.3456,
+        "mape_defined": true,
+        "mape_omission_reason": null
+      },
+      "source_oof_metrics": {
+        "simulation": {
+          "n_samples": 240,
+          "unit": "USD/month",
+          "mae": 624.4344,
+          "rmse": 898.3097,
+          "r2": 0.6608,
+          "smape_pct": 39.968,
+          "wape_pct": 37.0896,
+          "mape_pct": 51.3456,
+          "mape_defined": true,
+          "mape_omission_reason": null
+        }
+      },
+      "weak_segment_flags": [
+        "Weak segment architecture_pattern='microservices': RMSE=1463.8765 USD/month (>1.5x overall OOF RMSE=898.3097, n=30)."
+      ],
+      "segment_metrics": {
+        "architecture_pattern": {
+          "event_driven": {
+            "n_samples": 60,
+            "unit": "USD/month",
+            "mae": 749.928,
+            "rmse": 1017.0272,
+            "r2": 0.6758,
+            "smape_pct": 28.8202,
+            "wape_pct": 29.6229,
+            "mape_pct": 26.7916,
+            "mape_defined": true,
+            "mape_omission_reason": null
+          },
+          "microservices": {
+            "n_samples": 30,
+            "unit": "USD/month",
+            "mae": 1008.6533,
+            "rmse": 1463.8765,
+            "r2": -17.2198,
+            "smape_pct": 61.8037,
+            "wape_pct": 118.7788,
+            "mape_pct": 106.7962,
+            "mape_defined": true,
+            "mape_omission_reason": null
+          },
+          "modular_monolith": {
+            "n_samples": 20,
+            "unit": "USD/month",
+            "mae": 443.0211,
+            "rmse": 616.7942,
+            "r2": 0.7291,
+            "smape_pct": 22.6054,
+            "wape_pct": 30.503,
+            "mape_pct": 19.2495,
+            "mape_defined": true,
+            "mape_omission_reason": null
+          },
+          "monolith": {
+            "n_samples": 70,
+            "unit": "USD/month",
+            "mae": 172.9173,
+            "rmse": 232.9114,
+            "r2": -0.2129,
+            "smape_pct": 42.1311,
+            "wape_pct": 40.7296,
+            "mape_pct": 55.9759,
+            "mape_defined": true,
+            "mape_omission_reason": null
+          },
+          "serverless": {
+            "n_samples": 60,
+            "unit": "USD/month",
+            "mae": 894.0724,
+            "rmse": 965.3648,
+            "r2": 0.4059,
+            "smape_pct": 43.462,
+            "wape_pct": 31.9458,
+            "mape_pct": 53.4709,
+            "mape_defined": true,
+            "mape_omission_reason": null
+          }
+        },
+        "workload_level": {
+          "low_under_1k_rps": {
+            "n_samples": 48,
+            "unit": "USD/month",
+            "mae": 569.5682,
+            "rmse": 847.6024,
+            "r2": 0.7191,
+            "smape_pct": 38.5377,
+            "wape_pct": 35.2786,
+            "mape_pct": 55.0561,
+            "mape_defined": true,
+            "mape_omission_reason": null
+          },
+          "medium_1k_to_10k_rps": {
+            "n_samples": 192,
+            "unit": "USD/month",
+            "mae": 638.151,
+            "rmse": 910.5454,
+            "r2": 0.6446,
+            "smape_pct": 40.3256,
+            "wape_pct": 37.5194,
+            "mape_pct": 50.418,
+            "mape_defined": true,
+            "mape_omission_reason": null
+          }
+        },
+        "outside_training_range": {
+          "rps_above_train_max": {
+            "n_samples": 3,
+            "unit": "USD/month",
+            "mae": 530.098,
+            "rmse": 691.6778,
+            "r2": -4.5488,
+            "smape_pct": 47.8352,
+            "wape_pct": 85.9549,
+            "mape_pct": 81.3503,
+            "mape_defined": true,
+            "mape_omission_reason": null
+          }
+        },
+        "source_classification": {
+          "simulation": {
+            "n_samples": 240,
+            "unit": "USD/month",
+            "mae": 624.4344,
+            "rmse": 898.3097,
+            "r2": 0.6608,
+            "smape_pct": 39.968,
+            "wape_pct": 37.0896,
+            "mape_pct": 51.3456,
+            "mape_defined": true,
+            "mape_omission_reason": null
+          }
+        },
+        "worst_case": {
+          "max_abs_error": 2537.6683,
+          "y_true": 1147.54,
+          "y_pred": 3685.2083,
+          "unit": "USD/month",
+          "architecture_id": "arch_022",
+          "architecture_pattern": "microservices",
+          "rps": 3394.3,
+          "workload_id": "wl_0322"
+        }
+      }
+    },
+    "xgboost_optimized": {
+      "target_name": "cost",
+      "target_col": "monthly_cost",
+      "unit": "USD/month",
+      "model_name": "xgboost_optimized",
+      "cv_strategy": "GroupKFold(n_splits=3, group=architecture_id+_derived_arch_config_hash)",
+      "n_folds_requested": 3,
+      "n_folds_completed": 3,
+      "n_folds_failed": 0,
+      "incomplete_cv": false,
+      "fold_records": [
+        {
+          "fold_id": 0,
+          "model_name": "xgboost_optimized",
+          "status": "COMPLETE",
+          "train_samples": 160,
+          "val_samples": 80,
+          "train_groups": 16,
+          "val_groups": 8,
+          "mae": 434.393,
+          "rmse": 666.9632,
+          "r2": 0.8612,
+          "wape_pct": 20.3333,
+          "smape_pct": 28.5595,
+          "mape_pct": 27.0082,
+          "mape_defined": true,
+          "fit_time_sec": 1.2473,
+          "predict_time_ms_per_sample": 0.413741,
+          "error_message": null
+        },
+        {
+          "fold_id": 1,
+          "model_name": "xgboost_optimized",
+          "status": "COMPLETE",
+          "train_samples": 160,
+          "val_samples": 80,
+          "train_groups": 16,
+          "val_groups": 8,
+          "mae": 452.7266,
+          "rmse": 715.2438,
+          "r2": 0.5792,
+          "wape_pct": 37.7611,
+          "smape_pct": 31.4728,
+          "mape_pct": 40.1047,
+          "mape_defined": true,
+          "fit_time_sec": 1.7591,
+          "predict_time_ms_per_sample": 0.360517,
+          "error_message": null
+        },
+        {
+          "fold_id": 2,
+          "model_name": "xgboost_optimized",
+          "status": "COMPLETE",
+          "train_samples": 160,
+          "val_samples": 80,
+          "train_groups": 16,
+          "val_groups": 8,
+          "mae": 353.1629,
+          "rmse": 481.1937,
+          "r2": 0.8982,
+          "wape_pct": 20.5871,
+          "smape_pct": 28.2592,
+          "mape_pct": 31.5019,
+          "mape_defined": true,
+          "fit_time_sec": 1.1242,
+          "predict_time_ms_per_sample": 0.344313,
+          "error_message": null
+        }
+      ],
+      "mae_stats": {
+        "mean": 413.4275,
+        "std": 52.9896,
+        "min": 353.1629,
+        "max": 452.7266,
+        "median": 434.393
+      },
+      "rmse_stats": {
+        "mean": 621.1336,
+        "std": 123.5724,
+        "min": 481.1937,
+        "max": 715.2438,
+        "median": 666.9632
+      },
+      "r2_stats": {
+        "mean": 0.7795,
+        "std": 0.1745,
+        "min": 0.5792,
+        "max": 0.8982,
+        "median": 0.8612
+      },
+      "mape_stats": {
+        "mean": 32.8716,
+        "std": 6.6548,
+        "min": 27.0082,
+        "max": 40.1047,
+        "median": 31.5019
+      },
+      "mean_fit_time_sec": 1.3769,
+      "mean_predict_ms_per_sample": 0.372857,
+      "oof_residual_summary": {
+        "unit": "USD/month",
+        "mean_residual": -108.924,
+        "std_residual": 621.0715,
+        "median_residual": -63.8642,
+        "p95_abs_error": 1777.2691,
+        "max_abs_error": 1856.2549,
+        "overprediction_pct": 40.42,
+        "underprediction_pct": 59.58,
+        "residual_skewness": 0.3803
+      },
+      "oof_overall_metrics": {
+        "n_samples": 240,
+        "unit": "USD/month",
+        "mae": 413.4275,
+        "rmse": 629.275,
+        "r2": 0.8335,
+        "smape_pct": 29.4305,
+        "wape_pct": 24.5564,
+        "mape_pct": 32.8716,
+        "mape_defined": true,
+        "mape_omission_reason": null
+      },
+      "source_oof_metrics": {
+        "simulation": {
+          "n_samples": 240,
+          "unit": "USD/month",
+          "mae": 413.4275,
+          "rmse": 629.275,
+          "r2": 0.8335,
+          "smape_pct": 29.4305,
+          "wape_pct": 24.5564,
+          "mape_pct": 32.8716,
+          "mape_defined": true,
+          "mape_omission_reason": null
+        }
+      },
+      "weak_segment_flags": [
+        "Weak segment architecture_pattern='microservices': RMSE=1065.0504 USD/month (>1.5x overall OOF RMSE=629.2750, n=30)."
+      ],
+      "segment_metrics": {
+        "architecture_pattern": {
+          "event_driven": {
+            "n_samples": 60,
+            "unit": "USD/month",
+            "mae": 503.0583,
+            "rmse": 749.3853,
+            "r2": 0.824,
+            "smape_pct": 20.7008,
+            "wape_pct": 19.8713,
+            "mape_pct": 19.8087,
+            "mape_defined": true,
+            "mape_omission_reason": null
+          },
+          "microservices": {
+            "n_samples": 30,
+            "unit": "USD/month",
+            "mae": 738.7909,
+            "rmse": 1065.0504,
+            "r2": -8.6444,
+            "smape_pct": 48.4605,
+            "wape_pct": 86.9999,
+            "mape_pct": 70.1317,
+            "mape_defined": true,
+            "mape_omission_reason": null
+          },
+          "modular_monolith": {
+            "n_samples": 20,
+            "unit": "USD/month",
+            "mae": 234.5291,
+            "rmse": 309.2178,
+            "r2": 0.9319,
+            "smape_pct": 16.1948,
+            "wape_pct": 16.1479,
+            "mape_pct": 14.8759,
+            "mape_defined": true,
+            "mape_omission_reason": null
+          },
+          "monolith": {
+            "n_samples": 70,
+            "unit": "USD/month",
+            "mae": 140.6905,
+            "rmse": 159.6158,
+            "r2": 0.4304,
+            "smape_pct": 37.3225,
+            "wape_pct": 33.1388,
+            "mape_pct": 41.7037,
+            "mape_defined": true,
+            "mape_omission_reason": null
+          },
+          "serverless": {
+            "n_samples": 60,
+            "unit": "USD/month",
+            "mae": 538.9408,
+            "rmse": 627.3821,
+            "r2": 0.7491,
+            "smape_pct": 23.8498,
+            "wape_pct": 19.2567,
+            "mape_pct": 22.999,
+            "mape_defined": true,
+            "mape_omission_reason": null
+          }
+        },
+        "workload_level": {
+          "low_under_1k_rps": {
+            "n_samples": 48,
+            "unit": "USD/month",
+            "mae": 377.5179,
+            "rmse": 593.1413,
+            "r2": 0.8624,
+            "smape_pct": 28.8137,
+            "wape_pct": 23.3831,
+            "mape_pct": 33.588,
+            "mape_defined": true,
+            "mape_omission_reason": null
+          },
+          "medium_1k_to_10k_rps": {
+            "n_samples": 192,
+            "unit": "USD/month",
+            "mae": 422.4049,
+            "rmse": 637.9887,
+            "r2": 0.8255,
+            "smape_pct": 29.5847,
+            "wape_pct": 24.8349,
+            "mape_pct": 32.6925,
+            "mape_defined": true,
+            "mape_omission_reason": null
+          }
+        },
+        "outside_training_range": {
+          "rps_above_train_max": {
+            "n_samples": 3,
+            "unit": "USD/month",
+            "mae": 181.6865,
+            "rmse": 210.6461,
+            "r2": 0.4854,
+            "smape_pct": 23.6778,
+            "wape_pct": 29.4603,
+            "mape_pct": 26.6788,
+            "mape_defined": true,
+            "mape_omission_reason": null
+          }
+        },
+        "source_classification": {
+          "simulation": {
+            "n_samples": 240,
+            "unit": "USD/month",
+            "mae": 413.4275,
+            "rmse": 629.275,
+            "r2": 0.8335,
+            "smape_pct": 29.4305,
+            "wape_pct": 24.5564,
+            "mape_pct": 32.8716,
+            "mape_defined": true,
+            "mape_omission_reason": null
+          }
+        },
+        "worst_case": {
+          "max_abs_error": 1856.2549,
+          "y_true": 5754.75,
+          "y_pred": 3898.4951,
+          "unit": "USD/month",
+          "architecture_id": "arch_033",
+          "architecture_pattern": "event_driven",
+          "rps": 1386.2,
+          "workload_id": "wl_0273"
+        }
+      }
+    }
+  },
+  "missing_candidates": [],
+  "paired_comparisons": [
+    {
+      "target_name": "cost",
+      "metric_name": "mae",
+      "unit": "USD/month",
+      "candidate_model": "linear_regression",
+      "reference_model": "xgboost",
+      "n_paired_folds": 3,
+      "per_fold_differences": [
+        395.982,
+        298.8746,
+        355.8267
+      ],
+      "mean_difference": 350.2278,
+      "std_difference": 48.7952,
+      "wins": 3,
+      "losses": 0,
+      "ties": 0,
+      "p_value_exploratory": 0.006408,
+      "statistical_caveat": "Paired CV folds (n=3) share overlapping training observations and are NOT independent; hypothesis statistics are exploratory only and do not establish real-world superiority.",
+      "classification": "CLEAR_IMPROVEMENT",
+      "summary": "linear_regression showed consistent mae improvement over xgboost: mean=+350.2278 +/- 48.7952 USD/month across 3/3 folds."
+    },
+    {
+      "target_name": "cost",
+      "metric_name": "mae",
+      "unit": "USD/month",
+      "candidate_model": "random_forest",
+      "reference_model": "xgboost",
+      "n_paired_folds": 3,
+      "per_fold_differences": [
+        49.2054,
+        361.7849,
+        84.4687
+      ],
+      "mean_difference": 165.153,
+      "std_difference": 171.1986,
+      "wins": 3,
+      "losses": 0,
+      "ties": 0,
+      "p_value_exploratory": 0.236701,
+      "statistical_caveat": "Paired CV folds (n=3) share overlapping training observations and are NOT independent; hypothesis statistics are exploratory only and do not establish real-world superiority.",
+      "classification": "CLEAR_IMPROVEMENT",
+      "summary": "random_forest showed consistent mae improvement over xgboost: mean=+165.1530 +/- 171.1986 USD/month across 3/3 folds."
+    },
+    {
+      "target_name": "cost",
+      "metric_name": "mae",
+      "unit": "USD/month",
+      "candidate_model": "gradient_boosting",
+      "reference_model": "xgboost",
+      "n_paired_folds": 3,
+      "per_fold_differences": [
+        50.7728,
+        224.3131,
+        44.7356
+      ],
+      "mean_difference": 106.6072,
+      "std_difference": 101.981,
+      "wins": 3,
+      "losses": 0,
+      "ties": 0,
+      "p_value_exploratory": 0.211905,
+      "statistical_caveat": "Paired CV folds (n=3) share overlapping training observations and are NOT independent; hypothesis statistics are exploratory only and do not establish real-world superiority.",
+      "classification": "CLEAR_IMPROVEMENT",
+      "summary": "gradient_boosting showed consistent mae improvement over xgboost: mean=+106.6072 +/- 101.9810 USD/month across 3/3 folds."
+    },
+    {
+      "target_name": "cost",
+      "metric_name": "mae",
+      "unit": "USD/month",
+      "candidate_model": "xgboost_optimized",
+      "reference_model": "xgboost",
+      "n_paired_folds": 3,
+      "per_fold_differences": [
+        196.8199,
+        271.119,
+        165.0819
+      ],
+      "mean_difference": 211.0069,
+      "std_difference": 54.4235,
+      "wins": 3,
+      "losses": 0,
+      "ties": 0,
+      "p_value_exploratory": 0.021463,
+      "statistical_caveat": "Paired CV folds (n=3) share overlapping training observations and are NOT independent; hypothesis statistics are exploratory only and do not establish real-world superiority.",
+      "classification": "CLEAR_IMPROVEMENT",
+      "summary": "xgboost_optimized showed consistent mae improvement over xgboost: mean=+211.0069 +/- 54.4235 USD/month across 3/3 folds."
+    }
+  ],
+  "notes": [
+    "CV uses k=3 grouped folds; paired p-values have low statistical power and are informational only.",
+    "Comparing 5 candidate models introduces multiple-comparison variance; fold consistency and simplicity tie-breaking are prioritized."
+  ]
+}

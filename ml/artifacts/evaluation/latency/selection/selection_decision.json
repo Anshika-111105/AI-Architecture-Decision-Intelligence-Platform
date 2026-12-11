@@ -1,0 +1,49 @@
+{
+  "target_name": "latency",
+  "target_col": "p99",
+  "unit": "ms",
+  "selection_status": "PENDING_APPROVAL",
+  "selected_model": "gradient_boosting",
+  "next_best_model": "random_forest",
+  "acceptance_status": "PENDING_TEAM_APPROVAL",
+  "primary_metric": "rmse",
+  "primary_cv_mean": 215.4721,
+  "primary_cv_std": 122.9916,
+  "secondary_metrics_summary": {
+    "mae_cv_mean": 103.474,
+    "mae_cv_std": 56.4278,
+    "rmse_cv_mean": 215.4721,
+    "rmse_cv_std": 122.9916,
+    "r2_cv_mean": 0.5492,
+    "r2_cv_std": 0.3064,
+    "mape_cv_mean": 61.7083,
+    "oof_wape_pct": 55.404,
+    "oof_smape_pct": 36.839
+  },
+  "stability_findings": [
+    "Completed 3/3 identical grouped/temporal CV folds.",
+    "CV R² mean=0.5492 (std=0.3064, range=[0.2511, 0.8632]).",
+    "Weak segment architecture_pattern='monolith': RMSE=394.9679 ms (>1.5x overall OOF RMSE=237.7242, n=70)."
+  ],
+  "inference_ms_per_sample": 0.221525,
+  "fit_time_sec": 0.3709,
+  "simplicity_rank": 2,
+  "explainability_compatibility": {
+    "shap_compatible": true,
+    "recommended_explainer": "shap.TreeExplainer",
+    "shap_implemented_in_repo": false,
+    "interpretability_tier": "high_tree_boosting"
+  },
+  "comparison_with_next_best": "vs random_forest: No meaningful difference between gradient_boosting and random_forest on rmse (mean_diff=+0.7197, std=20.0610, wins=1, losses=2).",
+  "selection_justification": "Selected 'gradient_boosting' (lowest/parsimonious rmse: mean=215.4721 ms, CV R²=0.5492 +/- 0.3064, predict=0.2215 ms/sample). Next-best comparison (vs random_forest: No meaningful difference between gradient_boosting and random_forest on rmse (mean_diff=+0.7197, std=20.0610, wins=1, losses=2).).",
+  "known_limitations": [
+    "Team approval pending for practical unit / interactive latency thresholds: ['max_mae_practical', 'max_rmse_practical', 'max_inference_ms_per_sample'].",
+    "CV mean R²=0.5492 meets conditional floor (0.45) but is below strict threshold (0.75).",
+    "Weak segment architecture_pattern='monolith': RMSE=394.9679 ms (>1.5x overall OOF RMSE=237.7242, n=70).",
+    "Explainability note: compatibility recorded (`shap_implemented_in_repo=False`; SHAP module is a later-phase dependency)."
+  ],
+  "final_test_status": "PENDING_FRESH_UNSEEN_DATA (EXISTING_HOLD_COMPROMISED)",
+  "final_test_metrics": null,
+  "final_test_residuals": null,
+  "final_source_test_metrics": {}
+}

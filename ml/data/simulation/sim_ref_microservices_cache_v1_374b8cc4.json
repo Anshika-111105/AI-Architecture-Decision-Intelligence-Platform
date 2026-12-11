@@ -1,0 +1,235 @@
+{
+  "run_id": "sim_ref_microservices_cache_v1_374b8cc4",
+  "architecture_id": "ref_microservices_cache_v1",
+  "scenario": "steady",
+  "engine_version": "1.0.0",
+  "data_origin": "simulated",
+  "is_simulated": true,
+  "seed": 42,
+  "replications": 3,
+  "duration_sec": 5.0,
+  "target_rps": 200.0,
+  "scale_factor": 1.0,
+  "metrics": {
+    "p50": 23.5223,
+    "p90": 42.8483,
+    "p95": 47.841,
+    "p99": 56.6133,
+    "throughput": 198.7333,
+    "error_rate": 0.0017,
+    "cpu": 3.62,
+    "memory": 31.84,
+    "db_latency": 18.3613,
+    "cache_hit_rate": 0.7981,
+    "network_latency": 4.692
+  },
+  "uncertainty": {
+    "p50": {
+      "mean": 23.5223,
+      "std": 0.1247,
+      "ci_lower": 23.2125,
+      "ci_upper": 23.8322,
+      "min_val": 23.422,
+      "max_val": 23.662
+    },
+    "p90": {
+      "mean": 42.8483,
+      "std": 0.5166,
+      "ci_lower": 41.5649,
+      "ci_upper": 44.1317,
+      "min_val": 42.493,
+      "max_val": 43.441
+    },
+    "p95": {
+      "mean": 47.841,
+      "std": 0.7544,
+      "ci_lower": 45.967,
+      "ci_upper": 49.715,
+      "min_val": 47.251,
+      "max_val": 48.691
+    },
+    "p99": {
+      "mean": 56.6133,
+      "std": 2.3549,
+      "ci_lower": 50.7634,
+      "ci_upper": 62.4633,
+      "min_val": 54.039,
+      "max_val": 58.659
+    },
+    "throughput": {
+      "mean": 198.7333,
+      "std": 5.594,
+      "ci_lower": 184.837,
+      "ci_upper": 212.6297,
+      "min_val": 192.4,
+      "max_val": 203.0
+    },
+    "error_rate": {
+      "mean": 0.0017,
+      "std": 0.0006,
+      "ci_lower": 0.0002,
+      "ci_upper": 0.0032,
+      "min_val": 0.001,
+      "max_val": 0.0021
+    },
+    "cpu": {
+      "mean": 3.62,
+      "std": 0.0954,
+      "ci_lower": 3.383,
+      "ci_upper": 3.857,
+      "min_val": 3.52,
+      "max_val": 3.71
+    },
+    "memory": {
+      "mean": 31.84,
+      "std": 0.6764,
+      "ci_lower": 30.1598,
+      "ci_upper": 33.5202,
+      "min_val": 31.19,
+      "max_val": 32.54
+    },
+    "db_latency": {
+      "mean": 18.3613,
+      "std": 0.3806,
+      "ci_lower": 17.4158,
+      "ci_upper": 19.3069,
+      "min_val": 17.929,
+      "max_val": 18.646
+    },
+    "cache_hit_rate": {
+      "mean": 0.7981,
+      "std": 0.0235,
+      "ci_lower": 0.7398,
+      "ci_upper": 0.8565,
+      "min_val": 0.7754,
+      "max_val": 0.8223
+    },
+    "network_latency": {
+      "mean": 4.692,
+      "std": 0.0426,
+      "ci_lower": 4.5863,
+      "ci_upper": 4.7977,
+      "min_val": 4.646,
+      "max_val": 4.73
+    }
+  },
+  "bottleneck": {
+    "primary_bottleneck_id": "db",
+    "primary_bottleneck_type": "database",
+    "saturation_reason": "No component reached critical saturation; highest utilization was 'db' (database) at 8.0% CPU.",
+    "max_utilization_pct": 7.96,
+    "first_saturated_at_sec": null,
+    "component_metrics": [
+      {
+        "component_id": "gw",
+        "component_type": "api_gateway",
+        "replicas_initial": 1,
+        "replicas_final": 1,
+        "cpu_utilization_pct": 0.81,
+        "memory_utilization_pct": 24.33,
+        "avg_queue_length": 0.0,
+        "avg_wait_ms": 0.0,
+        "requests_handled": 969,
+        "errors": 1,
+        "saturated": false
+      },
+      {
+        "component_id": "app",
+        "component_type": "service",
+        "replicas_initial": 2,
+        "replicas_final": 2,
+        "cpu_utilization_pct": 4.85,
+        "memory_utilization_pct": 30.83,
+        "avg_queue_length": 0.0,
+        "avg_wait_ms": 0.0,
+        "requests_handled": 965,
+        "errors": 0,
+        "saturated": false
+      },
+      {
+        "component_id": "rd",
+        "component_type": "cache",
+        "replicas_initial": 1,
+        "replicas_final": 1,
+        "cpu_utilization_pct": 0.47,
+        "memory_utilization_pct": 25.2,
+        "avg_queue_length": 0.0,
+        "avg_wait_ms": 0.0,
+        "requests_handled": 777,
+        "errors": 0,
+        "saturated": false
+      },
+      {
+        "component_id": "db",
+        "component_type": "database",
+        "replicas_initial": 1,
+        "replicas_final": 1,
+        "cpu_utilization_pct": 7.96,
+        "memory_utilization_pct": 44.38,
+        "avg_queue_length": 0.0,
+        "avg_wait_ms": 0.0,
+        "requests_handled": 344,
+        "errors": 1,
+        "saturated": false
+      }
+    ]
+  },
+  "replication_runs": [
+    {
+      "replication_index": 0,
+      "seed": 42,
+      "p50": 23.662,
+      "p90": 42.611,
+      "p95": 47.251,
+      "p99": 54.039,
+      "throughput": 203.0,
+      "error_rate": 0.00098,
+      "cpu": 3.71,
+      "memory": 31.79,
+      "db_latency": 17.929,
+      "cache_hit_rate": 0.7754,
+      "network_latency": 4.7,
+      "total_requests": 1024,
+      "failed_requests": 1
+    },
+    {
+      "replication_index": 1,
+      "seed": 43,
+      "p50": 23.422,
+      "p90": 42.493,
+      "p95": 47.581,
+      "p99": 58.659,
+      "throughput": 200.8,
+      "error_rate": 0.00198,
+      "cpu": 3.63,
+      "memory": 32.54,
+      "db_latency": 18.646,
+      "cache_hit_rate": 0.8223,
+      "network_latency": 4.646,
+      "total_requests": 1012,
+      "failed_requests": 2
+    },
+    {
+      "replication_index": 2,
+      "seed": 44,
+      "p50": 23.483,
+      "p90": 43.441,
+      "p95": 48.691,
+      "p99": 57.142,
+      "throughput": 192.4,
+      "error_rate": 0.00206,
+      "cpu": 3.52,
+      "memory": 31.19,
+      "db_latency": 18.509,
+      "cache_hit_rate": 0.7967,
+      "network_latency": 4.73,
+      "total_requests": 969,
+      "failed_requests": 2
+    }
+  ],
+  "assumptions": [
+    "Scenario 'steady': constant Poisson arrival rate at 200.0 RPS.",
+    "Service times modeled with Lognormal distribution; arrivals with Poisson process.",
+    "Replications=3, BaseSeed=42, Duration=5.0s."
+  ]
+}

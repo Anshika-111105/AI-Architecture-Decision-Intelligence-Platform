@@ -1,0 +1,19 @@
+{
+  "report_id": "dq_c6c9a74d",
+  "report_type": "simulation_data_quality",
+  "is_validation_report": true,
+  "passed": true,
+  "record_count": 3,
+  "data_origin_valid": true,
+  "storage_path_valid": true,
+  "finite_metrics_valid": true,
+  "percentile_ordering_valid": true,
+  "rate_bounds_valid": true,
+  "positivity_valid": true,
+  "metadata_complete": true,
+  "leakage_group_safe": true,
+  "violations_by_rule": {},
+  "issues": [],
+  "warnings": [],
+  "checked_at": "2026-12-11T07:21:16.219995+00:00"
+}

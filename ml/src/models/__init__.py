@@ -24,6 +24,41 @@ from ml.src.models.evaluate import (
     select_champion_per_target,
 )
 from ml.src.models.predict import ArchitecturePredictor
+from ml.src.models.splitting import (
+    SplitScenario,
+    DatasetStructureInspection,
+    OverlapSummary,
+    SplitValidationReport,
+    LeakageSafeSplitter,
+    inspect_dataset_structure,
+    derive_composite_group_keys,
+)
+from ml.src.models.provenance import (
+    SourceClassification,
+    EvaluationScenario,
+    DiskDataAvailabilityReport,
+    ProvenanceSummary,
+    classify_observation_source,
+    attach_canonical_source,
+    inspect_disk_data_availability,
+    prepare_source_aware_splits,
+)
+from ml.src.models.target_evaluator import (
+    TargetAcceptanceStatus,
+    TargetAcceptanceRule,
+    TargetRegressionMetrics,
+    ResidualSummary,
+    ModelComparisonEntry,
+    IndependentTargetEvaluationReport,
+    IndependentTargetEvaluator,
+    build_default_target_rules,
+    compute_safe_target_metrics,
+    compute_residual_summary,
+)
+from ml.src.models.phase8_pipeline import (
+    Phase8EvaluationReport,
+    Phase8EvaluationPipeline,
+)
 
 __all__ = [
     "PHASE8_TARGETS",
@@ -46,4 +81,31 @@ __all__ = [
     "evaluate_all_targets",
     "select_champion_per_target",
     "ArchitecturePredictor",
+    "SplitScenario",
+    "DatasetStructureInspection",
+    "OverlapSummary",
+    "SplitValidationReport",
+    "LeakageSafeSplitter",
+    "inspect_dataset_structure",
+    "derive_composite_group_keys",
+    "SourceClassification",
+    "EvaluationScenario",
+    "DiskDataAvailabilityReport",
+    "ProvenanceSummary",
+    "classify_observation_source",
+    "attach_canonical_source",
+    "inspect_disk_data_availability",
+    "prepare_source_aware_splits",
+    "TargetAcceptanceStatus",
+    "TargetAcceptanceRule",
+    "TargetRegressionMetrics",
+    "ResidualSummary",
+    "ModelComparisonEntry",
+    "IndependentTargetEvaluationReport",
+    "IndependentTargetEvaluator",
+    "build_default_target_rules",
+    "compute_safe_target_metrics",
+    "compute_residual_summary",
+    "Phase8EvaluationReport",
+    "Phase8EvaluationPipeline",
 ]
