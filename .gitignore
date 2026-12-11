@@ -60,3 +60,5 @@ Thumbs.db
 mlruns/
 # The frontend has a source folder named lib/ (src/lib/api.ts); do not ignore it.
 !apps/frontend/src/lib/
+# Local databases created by the API in development and tests
+apps/api/*.db
