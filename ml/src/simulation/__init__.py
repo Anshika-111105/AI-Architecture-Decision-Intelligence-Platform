@@ -21,6 +21,10 @@ from ml.src.simulation.architecture_simulator import (
     ArchitectureSimulator,
     DEFAULT_COMPONENT_PARAMS,
 )
+from ml.src.simulation.validation import (
+    SimulationValidationService,
+    ValidatedSimulationResponse,
+)
 
 __all__ = [
     "ScenarioType",
@@ -38,4 +42,6 @@ __all__ = [
     "list_scenarios",
     "ArchitectureSimulator",
     "DEFAULT_COMPONENT_PARAMS",
+    "SimulationValidationService",
+    "ValidatedSimulationResponse",
 ]

@@ -1,0 +1,133 @@
+{
+  "run_id": "sim_ref_microservices_cache_v1_374b8cc4",
+  "architecture_id": "ref_microservices_cache_v1",
+  "architecture_config": {
+    "architecture_id": "ref_microservices_cache_v1",
+    "project_id": null,
+    "name": null,
+    "architecture_pattern": "microservices",
+    "architecture_style": "hexagonal",
+    "api_style": "rest",
+    "deployment": "kubernetes",
+    "cloud": "aws",
+    "components": [
+      {
+        "id": "gw",
+        "name": null,
+        "type": "api_gateway",
+        "category": "entry",
+        "technology": null,
+        "replicas": 1,
+        "cpu_limit": 2.0,
+        "memory_limit": 2.0,
+        "metadata": {}
+      },
+      {
+        "id": "app",
+        "name": null,
+        "type": "service",
+        "category": "application",
+        "technology": null,
+        "replicas": 2,
+        "cpu_limit": 2.0,
+        "memory_limit": 4.0,
+        "metadata": {}
+      },
+      {
+        "id": "rd",
+        "name": null,
+        "type": "cache",
+        "category": "performance",
+        "technology": "redis",
+        "replicas": 1,
+        "cpu_limit": 1.0,
+        "memory_limit": 2.0,
+        "metadata": {}
+      },
+      {
+        "id": "db",
+        "name": null,
+        "type": "database",
+        "category": "data",
+        "technology": "postgres",
+        "replicas": 1,
+        "cpu_limit": 2.0,
+        "memory_limit": 8.0,
+        "metadata": {}
+      }
+    ],
+    "dependencies": [
+      {
+        "source": "gw",
+        "target": "app",
+        "protocol": "rest",
+        "sync": true,
+        "bandwidth_mbps": null,
+        "metadata": {}
+      },
+      {
+        "source": "app",
+        "target": "rd",
+        "protocol": "rest",
+        "sync": true,
+        "bandwidth_mbps": null,
+        "metadata": {}
+      },
+      {
+        "source": "app",
+        "target": "db",
+        "protocol": "rest",
+        "sync": true,
+        "bandwidth_mbps": null,
+        "metadata": {}
+      }
+    ],
+    "database": "postgres",
+    "cache": "redis",
+    "messaging": "none",
+    "service_count": 1,
+    "node_count": 4,
+    "edge_count": 3,
+    "replica_count": 5,
+    "cpu_limit": 9.0,
+    "memory_limit": 20.0
+  },
+  "workload_config": {
+    "rps": 200.0,
+    "read_write_ratio": 0.8
+  },
+  "simulation_config": {
+    "duration_sec": 5.0,
+    "replications": 3,
+    "random_seed": 42,
+    "scenario_type": "steady",
+    "spike_multiplier": 2.5,
+    "growth_rate": 0.5,
+    "max_arrival_rate_cap": 2500.0,
+    "component_overrides": {}
+  },
+  "duration_sec": 5.0,
+  "replications": 3,
+  "base_seed": 42,
+  "replication_seeds": [
+    42,
+    43,
+    44
+  ],
+  "seed_strategy": "sequential_offset",
+  "engine_version": "1.0.0",
+  "config_version": "1.0.0",
+  "config_hash": "278e661948e0c434ae566cfbb2705284eec06342fdb5073e41f2588f7f7b4401",
+  "execution_timestamp": "2026-12-11T07:21:16.206129+00:00",
+  "dependency_versions": {
+    "python": "3.13.1",
+    "simpy": "4.1.2",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "pandas": "3.0.6",
+    "pydantic": "2.14.1",
+    "networkx": "3.7"
+  },
+  "data_origin": "simulated",
+  "is_simulated": true
+}

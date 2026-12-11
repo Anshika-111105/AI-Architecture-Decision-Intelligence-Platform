@@ -1,0 +1,50 @@
+{
+  "target_name": "cost",
+  "target_col": "monthly_cost",
+  "unit": "USD/month",
+  "selection_status": "PENDING_APPROVAL",
+  "selected_model": "linear_regression",
+  "next_best_model": "xgboost_optimized",
+  "acceptance_status": "PENDING_TEAM_APPROVAL",
+  "primary_metric": "mae",
+  "primary_cv_mean": 274.2067,
+  "primary_cv_std": 135.5464,
+  "secondary_metrics_summary": {
+    "mae_cv_mean": 274.2067,
+    "mae_cv_std": 135.5464,
+    "rmse_cv_mean": 372.1758,
+    "rmse_cv_std": 180.2497,
+    "r2_cv_mean": 0.8943,
+    "r2_cv_std": 0.1346,
+    "mape_cv_mean": 31.2927,
+    "oof_wape_pct": 16.2871,
+    "oof_smape_pct": 26.1947
+  },
+  "stability_findings": [
+    "Completed 3/3 identical grouped/temporal CV folds.",
+    "CV R² mean=0.8943 (std=0.1346, range=[0.7392, 0.9815]).",
+    "Weak segment architecture_pattern='event_driven': RMSE=659.7807 USD/month (>1.5x overall OOF RMSE=400.2184, n=60).",
+    "Weak segment outside_training_range='rps_above_train_max': RMSE=768.5976 USD/month (>1.5x overall OOF RMSE=400.2184, n=3)."
+  ],
+  "inference_ms_per_sample": 0.292463,
+  "fit_time_sec": 0.0453,
+  "simplicity_rank": 1,
+  "explainability_compatibility": {
+    "shap_compatible": true,
+    "recommended_explainer": "shap.LinearExplainer",
+    "shap_implemented_in_repo": false,
+    "interpretability_tier": "high_intrinsic_linear"
+  },
+  "comparison_with_next_best": "vs xgboost_optimized: linear_regression showed consistent mae improvement over xgboost_optimized: mean=+139.2208 +/- 96.6234 USD/month across 3/3 folds.",
+  "selection_justification": "Selected 'linear_regression' (lowest/parsimonious mae: mean=274.2067 USD/month, CV R²=0.8943 +/- 0.1346, predict=0.2925 ms/sample). Next-best comparison (vs xgboost_optimized: linear_regression showed consistent mae improvement over xgboost_optimized: mean=+139.2208 +/- 96.6234 USD/month across 3/3 folds.).",
+  "known_limitations": [
+    "Team approval pending for practical unit / interactive latency thresholds: ['max_mae_practical', 'max_rmse_practical', 'max_inference_ms_per_sample'].",
+    "Weak segment architecture_pattern='event_driven': RMSE=659.7807 USD/month (>1.5x overall OOF RMSE=400.2184, n=60).",
+    "Weak segment outside_training_range='rps_above_train_max': RMSE=768.5976 USD/month (>1.5x overall OOF RMSE=400.2184, n=3).",
+    "Explainability note: compatibility recorded (`shap_implemented_in_repo=False`; SHAP module is a later-phase dependency)."
+  ],
+  "final_test_status": "PENDING_FRESH_UNSEEN_DATA (EXISTING_HOLD_COMPROMISED)",
+  "final_test_metrics": null,
+  "final_test_residuals": null,
+  "final_source_test_metrics": {}
+}
