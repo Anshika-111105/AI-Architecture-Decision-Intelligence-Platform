@@ -1,13 +1,3 @@
-"""
-ADIP Requirement Intelligence Extractor (Phase 5)
-Lead Deliverable — Anshika (AI/ML & Data Intelligence Lead)
-
-Implements Dual-Path Requirement Intelligence (Section 6.1):
-  1. Form Path (Deterministic): Directly normalizes and validates structured form input.
-  2. Free-Text NLP Path: Uses LLM (OpenAI) with structured system prompt and few-shot examples,
-     automatic retry on malformed JSON (Section 7.2), and a deterministic offline heuristic fallback.
-"""
-
 import os
 import re
 import json
