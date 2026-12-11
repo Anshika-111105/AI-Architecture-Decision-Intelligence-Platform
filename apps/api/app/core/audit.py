@@ -1,10 +1,6 @@
-"""Audit logging: one row per security-relevant action. Never put passwords, tokens or
-full request bodies in `detail`."""
 import logging
-
 from fastapi import Request
 from sqlalchemy.orm import Session
-
 from app.db.models import AuditLog
 
 log = logging.getLogger("adip.audit")

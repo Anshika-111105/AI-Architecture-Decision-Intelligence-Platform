@@ -1,0 +1,129 @@
+{
+  "target_name": "cpu",
+  "target_col": "cpu",
+  "unit": "percentage [0, 100]",
+  "primary_metric": "mae",
+  "baseline_model_name": "xgboost",
+  "optimized_model_name": "xgboost_optuna",
+  "baseline_val_metrics": {
+    "n_samples": 60,
+    "unit": "percentage [0, 100]",
+    "mae": 13.759,
+    "rmse": 20.0676,
+    "r2": 0.6334,
+    "smape_pct": 22.6967,
+    "wape_pct": 19.791,
+    "mape_pct": 21.1254,
+    "mape_defined": true,
+    "mape_omission_reason": null
+  },
+  "optimized_val_metrics": {
+    "n_samples": 60,
+    "unit": "percentage [0, 100]",
+    "mae": 9.6794,
+    "rmse": 14.4494,
+    "r2": 0.81,
+    "smape_pct": 14.6061,
+    "wape_pct": 13.9228,
+    "mape_pct": 13.7883,
+    "mape_defined": true,
+    "mape_omission_reason": null
+  },
+  "baseline_test_metrics": {
+    "n_samples": 60,
+    "unit": "percentage [0, 100]",
+    "mae": 9.482,
+    "rmse": 14.712,
+    "r2": 0.7689,
+    "smape_pct": 17.3821,
+    "wape_pct": 15.1637,
+    "mape_pct": 16.3693,
+    "mape_defined": true,
+    "mape_omission_reason": null
+  },
+  "optimized_test_metrics": {
+    "n_samples": 60,
+    "unit": "percentage [0, 100]",
+    "mae": 6.6784,
+    "rmse": 10.5514,
+    "r2": 0.8811,
+    "smape_pct": 11.7829,
+    "wape_pct": 10.6801,
+    "mape_pct": 11.4105,
+    "mape_defined": true,
+    "mape_omission_reason": null
+  },
+  "baseline_test_residuals": {
+    "unit": "percentage [0, 100]",
+    "mean_residual": -5.8734,
+    "std_residual": 13.6026,
+    "median_residual": -0.141,
+    "p95_abs_error": 34.2829,
+    "max_abs_error": 41.5069,
+    "overprediction_pct": 43.33,
+    "underprediction_pct": 56.67,
+    "residual_skewness": -1.106
+  },
+  "optimized_test_residuals": {
+    "unit": "percentage [0, 100]",
+    "mean_residual": -3.6423,
+    "std_residual": 9.9864,
+    "median_residual": -0.5625,
+    "p95_abs_error": 25.7237,
+    "max_abs_error": 34.5097,
+    "overprediction_pct": 46.67,
+    "underprediction_pct": 53.33,
+    "residual_skewness": -1.365
+  },
+  "optimized_source_test_metrics": {
+    "simulation": {
+      "n_samples": 60,
+      "unit": "percentage [0, 100]",
+      "mae": 6.6784,
+      "rmse": 10.5514,
+      "r2": 0.8811,
+      "smape_pct": 11.7829,
+      "wape_pct": 10.6801,
+      "mape_pct": 11.4105,
+      "mape_defined": true,
+      "mape_omission_reason": null
+    }
+  },
+  "baseline_source_test_metrics": {
+    "simulation": {
+      "n_samples": 60,
+      "unit": "percentage [0, 100]",
+      "mae": 9.482,
+      "rmse": 14.712,
+      "r2": 0.7689,
+      "smape_pct": 17.3821,
+      "wape_pct": 15.1637,
+      "mape_pct": 16.3693,
+      "mape_defined": true,
+      "mape_omission_reason": null
+    }
+  },
+  "val_primary_improvement_pct": 29.6504,
+  "mae_improvement_pct": 29.5676,
+  "rmse_improvement_pct": 28.2803,
+  "wape_improvement_pct": 29.568,
+  "smape_improvement_pct": 32.2124,
+  "mape_improvement_pct": 30.2933,
+  "r2_absolute_change": 0.1122,
+  "r2_relative_change_pct": 14.5923,
+  "cv_r2": 0.7423,
+  "cv_rmse": 15.4754,
+  "cv_vs_test_r2_gap": -0.1388,
+  "val_vs_test_rmse_drift_pct": -26.9769,
+  "search_time_sec": 47.8218,
+  "baseline_training_time_sec": 0.974,
+  "optimized_training_time_sec": 1.0941,
+  "baseline_inference_ms_per_sample": 0.387137,
+  "optimized_inference_ms_per_sample": 0.503365,
+  "baseline_model_size_bytes": 306496,
+  "optimized_model_size_bytes": 219939,
+  "acceptance_status": "ACCEPTED",
+  "acceptance_reasons": [
+    "Optimized candidate 'xgboost_optuna' improved 'mae' on validation (29.65%) and test (29.57%) without guardrail or overfitting violations."
+  ]
+}

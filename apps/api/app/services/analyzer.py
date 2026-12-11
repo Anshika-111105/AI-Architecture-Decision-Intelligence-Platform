@@ -33,3 +33,8 @@ def _extractor():
 def analyze_text(text: str) -> dict:
     result = _extractor().extract_from_text(text)
     return result.model_dump(mode="json", exclude={"raw_input"})
+
+
+def analyze_form(form_data: dict, project_id: str | None = None) -> dict:
+    result = _extractor().extract_from_form(form_data, project_id=project_id)
+    return result.model_dump(mode="json", exclude={"raw_input"})

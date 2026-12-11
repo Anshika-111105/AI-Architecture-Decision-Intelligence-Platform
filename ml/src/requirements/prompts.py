@@ -1,14 +1,4 @@
-"""
-ADIP Requirement Intelligence Prompts (Phase 5)
-Lead Deliverable — Anshika (AI/ML & Data Intelligence Lead)
-
-Contains production-grade system prompts, few-shot examples, JSON schema instructions,
-and prompt-injection defenses for LLM-based requirement extraction (Section 6.2).
-"""
-
 from typing import Dict, Any, List
-
-
 # Controlled vocabulary values (aligned with Phase 4 categorical standards)
 ALLOWED_DOMAINS = [
     "ecommerce",

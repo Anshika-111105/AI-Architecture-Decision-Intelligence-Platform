@@ -1,8 +1,3 @@
-"""Application settings, read from environment variables (or a local .env file).
-
-Secrets are NEVER written in source code. Real values live in the environment or in
-a secret manager; .env.example lists the names with placeholder values only.
-"""
 import logging
 import secrets
 from functools import lru_cache

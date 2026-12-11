@@ -1,6 +1,3 @@
-# Local stack: PostgreSQL (with pgvector for the RAG slice), Redis and the API.
-# Secrets are NOT stored here. Copy .env.example to .env and fill in your own values;
-# compose refuses to start if a required one is missing.
 services:
   db:
     image: pgvector/pgvector:pg16
@@ -11,16 +8,16 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql/data
     ports:
-      - "127.0.0.1:5432:5432"   # reachable from this machine only
+      - "127.0.0.1:5432:5432" # reachable from this machine only
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U adip -d adip"]
+      test: [ "CMD-SHELL", "pg_isready -U adip -d adip" ]
       interval: 5s
       timeout: 3s
       retries: 10
 
   redis:
     image: redis:7-alpine
-    command: ["redis-server", "--requirepass", "${REDIS_PASSWORD:?set REDIS_PASSWORD in .env}"]
+    command: [ "redis-server", "--requirepass", "${REDIS_PASSWORD:?set REDIS_PASSWORD in .env}" ]
     ports:
       - "127.0.0.1:6379:6379"
 
@@ -42,5 +39,40 @@ services:
     ports:
       - "127.0.0.1:8000:8000"
 
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: adip-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./infrastructure/monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: adip-grafana
+    ports:
+      - "3000:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+    restart: unless-stopped
+    depends_on:
+      - prometheus
+
+  cadvisor:
+    image: gcr.io/cadvisor/cadvisor:latest
+    container_name: adip-cadvisor
+    ports:
+      - "8081:8080"
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker:/var/lib/docker:ro
+      - /dev/disk:/dev/disk:ro
+    restart: unless-stopped
 volumes:
   pgdata:
+  prometheus_data:
+  grafana_data:

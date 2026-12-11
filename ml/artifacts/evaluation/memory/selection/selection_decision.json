@@ -1,0 +1,50 @@
+{
+  "target_name": "memory",
+  "target_col": "memory",
+  "unit": "percentage [0, 100]",
+  "selection_status": "PENDING_APPROVAL",
+  "selected_model": "random_forest",
+  "next_best_model": "xgboost_optimized",
+  "acceptance_status": "PENDING_TEAM_APPROVAL",
+  "primary_metric": "mae",
+  "primary_cv_mean": 9.7076,
+  "primary_cv_std": 2.028,
+  "secondary_metrics_summary": {
+    "mae_cv_mean": 9.7076,
+    "mae_cv_std": 2.028,
+    "rmse_cv_mean": 13.4192,
+    "rmse_cv_std": 2.4565,
+    "r2_cv_mean": 0.801,
+    "r2_cv_std": 0.0675,
+    "mape_cv_mean": 20.3917,
+    "oof_wape_pct": 17.2557,
+    "oof_smape_pct": 19.3077
+  },
+  "stability_findings": [
+    "Completed 3/3 identical grouped/temporal CV folds.",
+    "CV R² mean=0.801 (std=0.0675, range=[0.7523, 0.8781]).",
+    "Weak segment architecture_pattern='microservices': RMSE=20.4469 percentage [0, 100] (>1.5x overall OOF RMSE=13.5682, n=30).",
+    "Weak segment outside_training_range='rps_above_train_max': RMSE=29.7872 percentage [0, 100] (>1.5x overall OOF RMSE=13.5682, n=3)."
+  ],
+  "inference_ms_per_sample": 0.498925,
+  "fit_time_sec": 0.529,
+  "simplicity_rank": 3,
+  "explainability_compatibility": {
+    "shap_compatible": true,
+    "recommended_explainer": "shap.TreeExplainer",
+    "shap_implemented_in_repo": false,
+    "interpretability_tier": "high_tree_ensemble"
+  },
+  "comparison_with_next_best": "vs xgboost_optimized: random_forest degraded mae vs xgboost_optimized by mean -0.2895 percentage [0, 100] (losses=2/3 folds).",
+  "selection_justification": "Selected 'random_forest' (lowest/parsimonious mae: mean=9.7076 percentage [0, 100], CV R²=0.801 +/- 0.0675, predict=0.4989 ms/sample). Preferred simpler model 'random_forest' (complexity rank 3) over 'xgboost_optimized' (rank 5): primary CV mae gap is 0.2894 percentage [0, 100] (3.07%), within paired fold variation. Next-best comparison (vs xgboost_optimized: random_forest degraded mae vs xgboost_optimized by mean -0.2895 percentage [0, 100] (losses=2/3 folds).).",
+  "known_limitations": [
+    "Team approval pending for practical unit / interactive latency thresholds: ['max_mae_practical', 'max_rmse_practical', 'max_inference_ms_per_sample'].",
+    "Weak segment architecture_pattern='microservices': RMSE=20.4469 percentage [0, 100] (>1.5x overall OOF RMSE=13.5682, n=30).",
+    "Weak segment outside_training_range='rps_above_train_max': RMSE=29.7872 percentage [0, 100] (>1.5x overall OOF RMSE=13.5682, n=3).",
+    "Explainability note: compatibility recorded (`shap_implemented_in_repo=False`; SHAP module is a later-phase dependency)."
+  ],
+  "final_test_status": "PENDING_FRESH_UNSEEN_DATA (EXISTING_HOLD_COMPROMISED)",
+  "final_test_metrics": null,
+  "final_test_residuals": null,
+  "final_source_test_metrics": {}
+}

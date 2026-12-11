@@ -1,14 +1,23 @@
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
+from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
 
 from app.api.deps import current_user, project_for
+from app.core.audit import audit
+from app.core.ml_bridge import get_predictor, load_ml_inputs
 from app.db.models import Architecture, Project, Requirement, User
 from app.db.session import get_db
 from app.schemas.predictions import PredictionOut
-from app.services.predictions import predict_architecture
+from app.services.predictions import predict_architecture as predict_baseline_architecture
 
 router = APIRouter(prefix="/predictions", tags=["predictions"])
+
+
+class PredictionRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    project_id: str = Field(min_length=1, max_length=36)
+    architecture_id: str = Field(min_length=1, max_length=36)
 
 
 def _resolve_project(db: Session, user: User, project_id: str | None) -> Project | None:
@@ -57,4 +66,22 @@ def list_predictions(
     ).first()
     req_data = latest_req.data if latest_req else None
 
-    return [predict_architecture(arch, req_data) for arch in architectures]
+    return [predict_baseline_architecture(arch, req_data) for arch in architectures]
+
+
+@router.post("")
+def run_ml_prediction(
+    body: PredictionRequest,
+    request: Request,
+    user: User = Depends(current_user),
+    db: Session = Depends(get_db),
+):
+    """Run the Phase 8 champion models for a saved architecture."""
+    ml_arch, ml_reqs = load_ml_inputs(db, user, body.project_id, body.architecture_id)
+    try:
+        predictor = get_predictor()
+    except FileNotFoundError as exc:
+        raise HTTPException(503, str(exc)) from exc
+    result = predictor.predict_architecture(architecture=ml_arch, requirements=ml_reqs)
+    audit(db, request, "prediction.run", user_id=user.id, resource_type="architecture", resource_id=body.architecture_id)
+    return {"project_id": body.project_id, "architecture_id": body.architecture_id, **result}

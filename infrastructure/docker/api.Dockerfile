@@ -11,8 +11,7 @@ RUN pip install -r requirements.txt
 COPY apps/api/ .
 # Only the pieces of the ML package the API calls, not datasets or notebooks.
 COPY ml/__init__.py /srv/ml/__init__.py
-COPY ml/src/__init__.py /srv/ml/src/__init__.py
-COPY ml/src/requirements /srv/ml/src/requirements
+COPY ml/src /srv/ml/src
 
 # Run as an unprivileged user, not root.
 RUN useradd --system --uid 10001 --no-create-home adip && chown -R adip /srv

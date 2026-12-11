@@ -1,0 +1,639 @@
+{
+  "experiment_id": "exp_memory_optuna_cb655194",
+  "target_name": "memory",
+  "baseline_model_id": "xgboost_baseline",
+  "candidate_model_id": "xgboost_optuna_exp_memory_optuna_cb655194",
+  "optimization_strategy": "optuna",
+  "run_status": "COMPLETED",
+  "started_at": "2026-12-11T08:36:09.172728+00:00",
+  "completed_at": "2026-12-11T08:36:56.448852+00:00",
+  "dataset_version": "v1.0_clean",
+  "dataset_fingerprint": "c992eced3ebf13fd20e93a72766a70c43879ef7f183ee26d3bb5beb6f937a3ec",
+  "feature_schema_version": "1.0.0",
+  "split_scenario": "unseen_architectures",
+  "evaluation_scenario": "simulation_only",
+  "random_seed": 42,
+  "source_provenance": {
+    "evaluation_scenario": "simulation_only",
+    "feasible": true,
+    "feasibility_reason": "",
+    "train_source_composition": {
+      "simulation": 240
+    },
+    "val_source_composition": {
+      "simulation": 60
+    },
+    "test_source_composition": {
+      "simulation": 60
+    },
+    "real_experiment_record_count": 0,
+    "simulation_record_count": 360,
+    "benchmark_record_count": 0,
+    "synthetic_fixture_record_count": 0,
+    "real_world_validation_possible": false,
+    "supports_real_world_generalization": false,
+    "domain_claim_scope": "simulation_domain_only",
+    "disclosures": [
+      "Scenario A (Simulation-Only): All training, validation, and test observations are simulation-generated. Reported metrics reflect simulation-domain accuracy only and MUST NOT be interpreted as real-world validation."
+    ]
+  },
+  "dependency_versions": {
+    "python": "3.13.1",
+    "xgboost": "3.4.1",
+    "optuna": "5.0.0",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.0.6",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "joblib": "1.6.0",
+    "pydantic": "2.14.1"
+  },
+  "search_space_version": "1.0.0",
+  "search_space": {
+    "target_name": "memory",
+    "search_space_version": "1.0.0",
+    "parameters": {
+      "learning_rate": {
+        "name": "learning_rate",
+        "param_type": "float",
+        "low": 0.02,
+        "high": 0.22,
+        "step": null,
+        "log": true,
+        "grid_values": [
+          0.04,
+          0.08,
+          0.15
+        ],
+        "description": ""
+      },
+      "max_depth": {
+        "name": "max_depth",
+        "param_type": "int",
+        "low": 3.0,
+        "high": 7.0,
+        "step": null,
+        "log": false,
+        "grid_values": [
+          3.0,
+          5.0
+        ],
+        "description": ""
+      },
+      "n_estimators": {
+        "name": "n_estimators",
+        "param_type": "int",
+        "low": 60.0,
+        "high": 220.0,
+        "step": 20.0,
+        "log": false,
+        "grid_values": [
+          80.0,
+          160.0
+        ],
+        "description": ""
+      },
+      "subsample": {
+        "name": "subsample",
+        "param_type": "float",
+        "low": 0.7,
+        "high": 1.0,
+        "step": null,
+        "log": false,
+        "grid_values": [
+          0.8,
+          1.0
+        ],
+        "description": ""
+      },
+      "colsample_bytree": {
+        "name": "colsample_bytree",
+        "param_type": "float",
+        "low": 0.7,
+        "high": 1.0,
+        "step": null,
+        "log": false,
+        "grid_values": [
+          0.8,
+          1.0
+        ],
+        "description": ""
+      },
+      "min_child_weight": {
+        "name": "min_child_weight",
+        "param_type": "int",
+        "low": 1.0,
+        "high": 6.0,
+        "step": null,
+        "log": false,
+        "grid_values": [
+          1.0,
+          4.0
+        ],
+        "description": ""
+      },
+      "gamma": {
+        "name": "gamma",
+        "param_type": "float",
+        "low": 0.0,
+        "high": 0.8,
+        "step": null,
+        "log": false,
+        "grid_values": [
+          0.0,
+          0.2
+        ],
+        "description": "Minimum loss reduction required for further tree split"
+      },
+      "reg_alpha": {
+        "name": "reg_alpha",
+        "param_type": "float",
+        "low": 0.0001,
+        "high": 2.0,
+        "step": null,
+        "log": true,
+        "grid_values": [
+          0.01,
+          0.2
+        ],
+        "description": "L1 regularization weight"
+      },
+      "reg_lambda": {
+        "name": "reg_lambda",
+        "param_type": "float",
+        "low": 0.1,
+        "high": 5.0,
+        "step": null,
+        "log": true,
+        "grid_values": [
+          1.0,
+          2.5
+        ],
+        "description": "L2 regularization weight"
+      }
+    }
+  },
+  "budget": {
+    "max_trials": 12,
+    "max_grid_candidates": 36,
+    "n_iter": 12,
+    "timeout_sec": 120.0,
+    "n_jobs": 1,
+    "cv_folds": 3,
+    "early_stopping_rounds": null,
+    "enable_pruning": true,
+    "random_seed": 42
+  },
+  "best_params": {
+    "learning_rate": 0.10924752296717063,
+    "max_depth": 3,
+    "n_estimators": 220,
+    "subsample": 0.9497327922401265,
+    "colsample_bytree": 0.7637017332034828,
+    "min_child_weight": 2,
+    "gamma": 0.14672360788274705,
+    "reg_alpha": 0.002034955951308028,
+    "reg_lambda": 0.7790143126276238
+  },
+  "total_trials_attempted": 12,
+  "successful_trials": 10,
+  "failed_trials": 0,
+  "trials": [
+    {
+      "trial_number": 0,
+      "params": {
+        "learning_rate": 0.04909907787191665,
+        "max_depth": 7,
+        "n_estimators": 180,
+        "subsample": 0.8795975452591109,
+        "colsample_bytree": 0.7468055921327309,
+        "min_child_weight": 1,
+        "gamma": 0.04646688973455957,
+        "reg_alpha": 0.531434303862503,
+        "reg_lambda": 1.0502105436744276
+      },
+      "status": "COMPLETE",
+      "primary_cv_score": -10.094267,
+      "cv_mae": 10.0943,
+      "cv_rmse": 14.0,
+      "cv_r2": 0.7881,
+      "duration_sec": 4.7353,
+      "error_message": null
+    },
+    {
+      "trial_number": 1,
+      "params": {
+        "learning_rate": 0.10924752296717063,
+        "max_depth": 3,
+        "n_estimators": 220,
+        "subsample": 0.9497327922401265,
+        "colsample_bytree": 0.7637017332034828,
+        "min_child_weight": 2,
+        "gamma": 0.14672360788274705,
+        "reg_alpha": 0.002034955951308028,
+        "reg_lambda": 0.7790143126276238
+      },
+      "status": "COMPLETE",
+      "primary_cv_score": -9.418159,
+      "cv_mae": 9.4182,
+      "cv_rmse": 13.3896,
+      "cv_r2": 0.8052,
+      "duration_sec": 5.2612,
+      "error_message": null
+    },
+    {
+      "trial_number": 2,
+      "params": {
+        "learning_rate": 0.05634486964376269,
+        "max_depth": 4,
+        "n_estimators": 160,
+        "subsample": 0.7418481581956126,
+        "colsample_bytree": 0.7876433945605654,
+        "min_child_weight": 3,
+        "gamma": 0.3648559873736288,
+        "reg_alpha": 0.23826780381970353,
+        "reg_lambda": 0.21839352923182975
+      },
+      "status": "COMPLETE",
+      "primary_cv_score": -9.768271,
+      "cv_mae": 9.7683,
+      "cv_rmse": 13.678,
+      "cv_r2": 0.7978,
+      "duration_sec": 5.3394,
+      "error_message": null
+    },
+    {
+      "trial_number": 3,
+      "params": {
+        "learning_rate": 0.06863568593012062,
+        "max_depth": 5,
+        "n_estimators": 60,
+        "subsample": 0.8822634555704315,
+        "colsample_bytree": 0.7511572371061874,
+        "min_child_weight": 1,
+        "gamma": 0.7591084298026667,
+        "reg_alpha": 1.4230243744913733,
+        "reg_lambda": 2.36288641842364
+      },
+      "status": "COMPLETE",
+      "primary_cv_score": -10.490417,
+      "cv_mae": 10.4904,
+      "cv_rmse": 14.1356,
+      "cv_r2": 0.7835,
+      "duration_sec": 2.053,
+      "error_message": null
+    },
+    {
+      "trial_number": 4,
+      "params": {
+        "learning_rate": 0.04151954128236935,
+        "max_depth": 3,
+        "n_estimators": 180,
+        "subsample": 0.8320457481218804,
+        "colsample_bytree": 0.7366114704534336,
+        "min_child_weight": 3,
+        "gamma": 0.027510816892174716,
+        "reg_alpha": 0.8147311571220186,
+        "reg_lambda": 0.27520696850790527
+      },
+      "status": "COMPLETE",
+      "primary_cv_score": -9.678632,
+      "cv_mae": 9.6786,
+      "cv_rmse": 13.6361,
+      "cv_r2": 0.7987,
+      "duration_sec": 5.9013,
+      "error_message": null
+    },
+    {
+      "trial_number": 5,
+      "params": {
+        "learning_rate": 0.09794355343106684,
+        "max_depth": 4,
+        "n_estimators": 140,
+        "subsample": 0.8640130838029838,
+        "colsample_bytree": 0.7554563366576581,
+        "min_child_weight": 6,
+        "gamma": 0.6201062586888917,
+        "reg_alpha": 1.0985330528057922,
+        "reg_lambda": 3.3134836155089475
+      },
+      "status": "COMPLETE",
+      "primary_cv_score": -10.282459,
+      "cv_mae": 10.2825,
+      "cv_rmse": 14.5001,
+      "cv_r2": 0.7724,
+      "duration_sec": 3.4403,
+      "error_message": null
+    },
+    {
+      "trial_number": 6,
+      "params": {
+        "learning_rate": 0.08388390892571977,
+        "max_depth": 7,
+        "n_estimators": 60,
+        "subsample": 0.7587948587257435,
+        "colsample_bytree": 0.7135681866731614,
+        "min_child_weight": 2,
+        "gamma": 0.31094183175158563,
+        "reg_alpha": 0.0014691979880907817,
+        "reg_lambda": 2.558586885593425
+      },
+      "status": "PRUNED",
+      "primary_cv_score": -9.996077,
+      "cv_mae": 9.9961,
+      "cv_rmse": 13.7383,
+      "cv_r2": 0.7958,
+      "duration_sec": 2.0667,
+      "error_message": null
+    },
+    {
+      "trial_number": 7,
+      "params": {
+        "learning_rate": 0.04704898952535265,
+        "max_depth": 4,
+        "n_estimators": 140,
+        "subsample": 0.7422772674924287,
+        "colsample_bytree": 0.9406590942262119,
+        "min_child_weight": 1,
+        "gamma": 0.7895095492804138,
+        "reg_alpha": 0.20962733672452427,
+        "reg_lambda": 0.21757649801197557
+      },
+      "status": "COMPLETE",
+      "primary_cv_score": -10.251679,
+      "cv_mae": 10.2517,
+      "cv_rmse": 14.3055,
+      "cv_r2": 0.7779,
+      "duration_sec": 2.0148,
+      "error_message": null
+    },
+    {
+      "trial_number": 8,
+      "params": {
+        "learning_rate": 0.020266590297886376,
+        "max_depth": 7,
+        "n_estimators": 180,
+        "subsample": 0.9187021504122962,
+        "colsample_bytree": 0.9313811040057838,
+        "min_child_weight": 1,
+        "gamma": 0.2867725828354181,
+        "reg_alpha": 0.0003150331825541257,
+        "reg_lambda": 2.9267581150621282
+      },
+      "status": "PRUNED",
+      "primary_cv_score": -11.445557,
+      "cv_mae": 11.4456,
+      "cv_rmse": 15.3552,
+      "cv_r2": 0.7486,
+      "duration_sec": 1.6125,
+      "error_message": null
+    },
+    {
+      "trial_number": 9,
+      "params": {
+        "learning_rate": 0.08915138728363639,
+        "max_depth": 4,
+        "n_estimators": 60,
+        "subsample": 0.7932946965146986,
+        "colsample_bytree": 0.7975549966080241,
+        "min_child_weight": 5,
+        "gamma": 0.5100459770841705,
+        "reg_alpha": 0.6545285853960306,
+        "reg_lambda": 0.6342770438858341
+      },
+      "status": "COMPLETE",
+      "primary_cv_score": -9.748882,
+      "cv_mae": 9.7489,
+      "cv_rmse": 13.5875,
+      "cv_r2": 0.8001,
+      "duration_sec": 0.8214,
+      "error_message": null
+    },
+    {
+      "trial_number": 10,
+      "params": {
+        "learning_rate": 0.04282912218321835,
+        "max_depth": 4,
+        "n_estimators": 160,
+        "subsample": 0.9656969000433395,
+        "colsample_bytree": 0.7934036004443644,
+        "min_child_weight": 1,
+        "gamma": 0.3143541574524731,
+        "reg_alpha": 0.00310324516893732,
+        "reg_lambda": 1.055231941874218
+      },
+      "status": "COMPLETE",
+      "primary_cv_score": -9.812403,
+      "cv_mae": 9.8124,
+      "cv_rmse": 13.9042,
+      "cv_r2": 0.7909,
+      "duration_sec": 2.57,
+      "error_message": null
+    },
+    {
+      "trial_number": 11,
+      "params": {
+        "learning_rate": 0.13601448991894388,
+        "max_depth": 4,
+        "n_estimators": 220,
+        "subsample": 0.9985296147097095,
+        "colsample_bytree": 0.7184539589566508,
+        "min_child_weight": 2,
+        "gamma": 0.1364808652858161,
+        "reg_alpha": 0.402408265546379,
+        "reg_lambda": 0.8842450600909711
+      },
+      "status": "COMPLETE",
+      "primary_cv_score": -9.608067,
+      "cv_mae": 9.6081,
+      "cv_rmse": 13.6332,
+      "cv_r2": 0.7972,
+      "duration_sec": 7.1478,
+      "error_message": null
+    }
+  ],
+  "cv_scores": {
+    "best_cv_score": -9.418159,
+    "cv_mae": 9.4182,
+    "cv_rmse": 13.3896,
+    "cv_r2": 0.8052
+  },
+  "val_scores": {
+    "n_samples": 60,
+    "unit": "percentage [0, 100]",
+    "mae": 9.7822,
+    "rmse": 14.9538,
+    "r2": 0.7471,
+    "smape_pct": 16.8719,
+    "wape_pct": 17.0182,
+    "mape_pct": 18.9575,
+    "mape_defined": true,
+    "mape_omission_reason": null
+  },
+  "test_scores": {
+    "n_samples": 60,
+    "unit": "percentage [0, 100]",
+    "mae": 7.192,
+    "rmse": 12.1316,
+    "r2": 0.8285,
+    "smape_pct": 13.5502,
+    "wape_pct": 12.0948,
+    "mape_pct": 11.9882,
+    "mape_defined": true,
+    "mape_omission_reason": null
+  },
+  "baseline_scores": {
+    "n_samples": 60,
+    "unit": "percentage [0, 100]",
+    "mae": 7.735,
+    "rmse": 13.2287,
+    "r2": 0.7961,
+    "smape_pct": 13.301,
+    "wape_pct": 13.0079,
+    "mape_pct": 11.5509,
+    "mape_defined": true,
+    "mape_omission_reason": null
+  },
+  "comparison": {
+    "target_name": "memory",
+    "target_col": "memory",
+    "unit": "percentage [0, 100]",
+    "primary_metric": "mae",
+    "baseline_model_name": "xgboost",
+    "optimized_model_name": "xgboost_optuna",
+    "baseline_val_metrics": {
+      "n_samples": 60,
+      "unit": "percentage [0, 100]",
+      "mae": 11.0661,
+      "rmse": 16.2333,
+      "r2": 0.7019,
+      "smape_pct": 18.5075,
+      "wape_pct": 19.2517,
+      "mape_pct": 19.4173,
+      "mape_defined": true,
+      "mape_omission_reason": null
+    },
+    "optimized_val_metrics": {
+      "n_samples": 60,
+      "unit": "percentage [0, 100]",
+      "mae": 9.7822,
+      "rmse": 14.9538,
+      "r2": 0.7471,
+      "smape_pct": 16.8719,
+      "wape_pct": 17.0182,
+      "mape_pct": 18.9575,
+      "mape_defined": true,
+      "mape_omission_reason": null
+    },
+    "baseline_test_metrics": {
+      "n_samples": 60,
+      "unit": "percentage [0, 100]",
+      "mae": 7.735,
+      "rmse": 13.2287,
+      "r2": 0.7961,
+      "smape_pct": 13.301,
+      "wape_pct": 13.0079,
+      "mape_pct": 11.5509,
+      "mape_defined": true,
+      "mape_omission_reason": null
+    },
+    "optimized_test_metrics": {
+      "n_samples": 60,
+      "unit": "percentage [0, 100]",
+      "mae": 7.192,
+      "rmse": 12.1316,
+      "r2": 0.8285,
+      "smape_pct": 13.5502,
+      "wape_pct": 12.0948,
+      "mape_pct": 11.9882,
+      "mape_defined": true,
+      "mape_omission_reason": null
+    },
+    "baseline_test_residuals": {
+      "unit": "percentage [0, 100]",
+      "mean_residual": -7.3303,
+      "std_residual": 11.1049,
+      "median_residual": -3.5382,
+      "p95_abs_error": 30.0402,
+      "max_abs_error": 49.8308,
+      "overprediction_pct": 23.33,
+      "underprediction_pct": 76.67,
+      "residual_skewness": -2.3259
+    },
+    "optimized_test_residuals": {
+      "unit": "percentage [0, 100]",
+      "mean_residual": -6.0834,
+      "std_residual": 10.5847,
+      "median_residual": -2.9648,
+      "p95_abs_error": 30.2299,
+      "max_abs_error": 50.1625,
+      "overprediction_pct": 30.0,
+      "underprediction_pct": 70.0,
+      "residual_skewness": -2.4769
+    },
+    "optimized_source_test_metrics": {
+      "simulation": {
+        "n_samples": 60,
+        "unit": "percentage [0, 100]",
+        "mae": 7.192,
+        "rmse": 12.1316,
+        "r2": 0.8285,
+        "smape_pct": 13.5502,
+        "wape_pct": 12.0948,
+        "mape_pct": 11.9882,
+        "mape_defined": true,
+        "mape_omission_reason": null
+      }
+    },
+    "baseline_source_test_metrics": {
+      "simulation": {
+        "n_samples": 60,
+        "unit": "percentage [0, 100]",
+        "mae": 7.735,
+        "rmse": 13.2287,
+        "r2": 0.7961,
+        "smape_pct": 13.301,
+        "wape_pct": 13.0079,
+        "mape_pct": 11.5509,
+        "mape_defined": true,
+        "mape_omission_reason": null
+      }
+    },
+    "val_primary_improvement_pct": 11.6021,
+    "mae_improvement_pct": 7.02,
+    "rmse_improvement_pct": 8.2933,
+    "wape_improvement_pct": 7.0196,
+    "smape_improvement_pct": -1.8735,
+    "mape_improvement_pct": -3.7859,
+    "r2_absolute_change": 0.0324,
+    "r2_relative_change_pct": 4.0698,
+    "cv_r2": 0.8052,
+    "cv_rmse": 13.3896,
+    "cv_vs_test_r2_gap": -0.0233,
+    "val_vs_test_rmse_drift_pct": -18.8728,
+    "search_time_sec": 42.9684,
+    "baseline_training_time_sec": 2.4455,
+    "optimized_training_time_sec": 1.5922,
+    "baseline_inference_ms_per_sample": 0.429187,
+    "optimized_inference_ms_per_sample": 0.54143,
+    "baseline_model_size_bytes": 370620,
+    "optimized_model_size_bytes": 266671,
+    "acceptance_status": "ACCEPTED",
+    "acceptance_reasons": [
+      "Optimized candidate 'xgboost_optuna' improved 'mae' on validation (11.60%) and test (7.02%) without guardrail or overfitting violations."
+    ]
+  },
+  "acceptance_status": "ACCEPTED",
+  "acceptance_reasons": [
+    "Optimized candidate 'xgboost_optuna' improved 'mae' on validation (11.60%) and test (7.02%) without guardrail or overfitting violations."
+  ],
+  "artifact_paths": {
+    "baseline_model": "ml\\artifacts\\optimization\\memory\\baseline\\xgboost_baseline.joblib",
+    "optimized_model": "ml\\artifacts\\optimization\\memory\\optimized\\exp_memory_optuna_cb655194_model.joblib"
+  },
+  "promoted_to_production": false,
+  "reproducibility_notes": [
+    "Seed=42 propagated to splitter, optimizer sampler, and XGBRegressor.",
+    "Exact cross-machine determinism is not guaranteed by multi-threaded XGBoost; n_jobs=1 is used by default for reproducible fits."
+  ]
+}

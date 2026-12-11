@@ -549,57 +549,55 @@ pricing_timestamp
 
 # 12. ML Targets
 
-ADIP should use multiple prediction models rather than one universal model.
+ADIP uses 7 independent prediction models rather than one universal model.
 
 ### Model 1 — Latency
 
 ```text
-Input:
-Architecture + Workload + Resources
-
-Target:
-p95 / p99 latency
+Input:  Architecture + Workload + Resources
+Target: p99 latency (ms >= 1.0)
 ```
 
 ### Model 2 — Throughput
 
 ```text
-Input:
-Architecture + Workload + Resources
-
-Target:
-throughput
+Input:  Architecture + Workload + Resources
+Target: throughput (RPS >= 0.1)
 ```
 
-### Model 3 — Resource Utilization
+### Model 3 — CPU Utilization
 
 ```text
-Input:
-Architecture + Workload
-
-Target:
-CPU utilization
-Memory utilization
+Input:  Architecture + Workload + Pre-build Limits
+Target: CPU utilization (% in [0, 100])
 ```
 
-### Model 4 — Cost
+### Model 4 — Memory Utilization
 
 ```text
-Input:
-Architecture + Required Resources + Cloud Pricing
-
-Target:
-monthly infrastructure cost
+Input:  Architecture + Workload + Pre-build Limits
+Target: Memory utilization (% in [0, 100])
 ```
 
-### Model 5 — Reliability / Availability
+### Model 5 — Cost
 
 ```text
-Input:
-Architecture + Replication + Dependencies + Failure Conditions
+Input:  Architecture + Required Resources + Cloud Pricing
+Target: monthly infrastructure cost (USD >= 0.0)
+```
 
-Target:
-availability / failure-related metrics
+### Model 6 — Scalability
+
+```text
+Input:  Architecture + Workload + Replicas
+Target: effective RPS per replica penalized by tail latency degradation
+```
+
+### Model 7 — Reliability
+
+```text
+Input:  Architecture + Replication + Dependencies + Failure Conditions
+Target: observed request success percentage (% in [0, 100])
 ```
 
 Reliability labels must be supported by actual measurements or carefully defined simulation outcomes.
@@ -747,27 +745,19 @@ The simulator should be reproducible using controlled seeds and documented assum
 ```text
 Unified Dataset
       ↓
-Data Validation
+Data Validation & Leakage Guard
       ↓
-Train / Validation / Test Split
+Grouped Train / Validation / Test Split (70% / 15% / 15% by architecture_id)
       ↓
-Baseline Models
+Train-Only ColumnTransformer Preprocessing & Feature Engineering
       ↓
-Feature Engineering
-      ↓
-Model Training
+Baseline Model (Naive Mean) + Candidate Training (GroupKFold CV)
       ↓
 Hyperparameter Optimization
       ↓
-Cross Validation
+Per-Target Champion Selection & Held-Out Evaluation (Real vs. Simulated)
       ↓
-Model Selection
-      ↓
-MLflow Tracking
-      ↓
-Model Registry
-      ↓
-Model Packaging
+MLflow Tracking & Model Packaging
 ```
 
 Candidate models:
@@ -777,7 +767,7 @@ Candidate models:
 - Gradient Boosting
 - XGBoost
 
-XGBoost can be used as a primary candidate, but model selection should be based on measured validation performance rather than assuming one algorithm is always best.
+Model selection is performed per target based on measured validation performance (for example: `xgboost` for `latency`/`scalability`, `gradient_boosting` for `throughput`/`cpu`/`memory`, `linear_regression` for `cost`, and `random_forest` for `reliability`) rather than assuming one algorithm is always best.
 
 ---
 
@@ -1063,19 +1053,27 @@ Recommended visualization:
 
 # 25. Backend
 
-FastAPI services can be organized as:
+FastAPI services under `apps/api/app/api/v1/` are organized as:
+
+**Implemented endpoints:**
 
 ```text
-/api/v1/projects
-/api/v1/requirements
-/api/v1/architectures
-/api/v1/simulations
-/api/v1/predictions
+/api/v1/auth                 (register, login, me)
+/api/v1/projects             (CRUD)
+/api/v1/requirements         (save/latest + POST /analyze via Phase 5)
+/api/v1/architectures        (CRUD + POST /validate via Phase 6)
+/api/v1/simulation/run       (discrete-event simulation via Phase 7)
+/api/v1/predictions          (7-target ML inference via Phase 8)
+```
+
+**Planned / stubbed endpoints:**
+
+```text
 /api/v1/recommendations
 /api/v1/explanations
-/api/v1/rag
-/api/v1/advisor
 /api/v1/what-if
+/api/v1/advisor
+/api/v1/rag
 /api/v1/experiments
 ```
 
@@ -1260,15 +1258,18 @@ ML Prediction
 Observed Benchmark / Experiment
 ```
 
-Example:
+Phase 8 Held-Out Test Benchmark (`420 Train / 90 Val / 90 Held-Out Test, seed=42`, from `ml/reports/phase8_ml_prediction_report.md`):
 
 ```text
-Metric          Predicted     Observed     Error
---------------------------------------------------
-p95 latency       ...           ...         ...
-throughput        ...           ...         ...
-CPU               ...           ...         ...
-memory            ...           ...         ...
+Target       Champion           Test MAE   Test RMSE   Test MAPE   Test R2   Real R2   Sim R2
+-----------------------------------------------------------------------------------------------
+latency      xgboost               78.31      173.81      28.36%    0.8220    0.7734   0.8277
+throughput   gradient_boosting    108.77      161.93      11.44%    0.9858    0.9085   0.9930
+cost         linear_regression     39.96       54.75       4.48%    0.9990    0.9452   0.9986
+cpu          gradient_boosting      2.50        4.81       7.43%    0.9803    0.9034   0.9833
+memory       gradient_boosting      5.11        8.82      11.80%    0.9232    0.7977   0.8240
+scalability  xgboost               87.21      142.72      32.66%    0.4695   -0.0010   0.7635
+reliability  random_forest          1.12        2.07       1.27%    0.9497    0.8818   0.9158
 ```
 
 Recommended metrics:
@@ -1539,131 +1540,50 @@ All members should understand:
 
 ---
 
-# 38. Recommended Repository Structure
+# 38. Repository Structure
 
 ```text
-adip/
+ADIP_Major_Project/
 │
 ├── README.md
-├── LICENSE
 ├── .gitignore
 ├── .env.example
 ├── docker-compose.yml
-├── Makefile
+├── pyproject.toml
 │
-├── docs/
-│   ├── architecture/
-│   ├── research/
-│   ├── api/
-│   ├── datasets/
-│   └── experiments/
+├── apps/
+│   ├── api/                        # FastAPI backend, SQLAlchemy models, Alembic migrations & tests
+│   └── frontend/                   # React + TypeScript + Vite + React Flow UI & MSW mocks
 │
-├── data/
-│   ├── raw/
-│   │   ├── 01_zenodo/
-│   │   ├── 02_alibaba/
-│   │   ├── 03_techempower/
-│   │   ├── 04_barista/
-│   │   ├── 05_software_architecture/
-│   │   ├── 06_technical_architectures/
-│   │   ├── 07_ycsb/
-│   │   ├── 08_tpc/
-│   │   ├── 09_aws_pricing/
-│   │   ├── 10_deathstarbench/
-│   │   ├── 11_train_ticket/
-│   │   ├── 12_opentelemetry/
-│   │   └── 13_online_boutique/
-│   │
-│   ├── processed/
-│   ├── unified/
-│   ├── experiments/
-│   ├── simulation/
-│   └── metadata/
-│
-├── backend/
-│   ├── app/
-│   │   ├── api/
-│   │   ├── core/
-│   │   ├── models/
-│   │   ├── schemas/
-│   │   ├── services/
-│   │   ├── repositories/
-│   │   └── main.py
-│   └── tests/
-│
-├── frontend/
-│   ├── src/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   ├── features/
-│   │   ├── services/
-│   │   ├── hooks/
-│   │   └── types/
-│   └── tests/
+├── packages/
+│   ├── shared-config/              # Shared logging & model YAML configs
+│   └── shared-schemas/             # JSON Schema contracts (requirements, architecture, prediction)
 │
 ├── ml/
-│   ├── ingestion/
-│   ├── preprocessing/
-│   ├── features/
-│   ├── training/
-│   ├── evaluation/
-│   ├── explainability/
-│   ├── registry/
-│   └── inference/
+│   ├── configs/                    # Dataset & feature registry YAML configs
+│   ├── data/                       # Raw, interim, processed, unified, simulation & experiment data
+│   ├── notebooks/                  # Exploratory, data quality, feature & model experiment notebooks
+│   ├── reports/                    # Phase technical guides & evaluation reports
+│   ├── src/
+│   │   ├── data/                   # Ingestion, validation, quality checks, leakage guard & grouped splits
+│   │   ├── features/               # Feature registry & builders
+│   │   ├── requirements/           # Phase 5 Requirement Intelligence (schemas, normalizer, prompts, extractor)
+│   │   ├── architecture/           # Phase 6 Architecture Intelligence (schemas, NetworkX extractor, representation)
+│   │   ├── simulation/             # Phase 7 SimPy Simulation Engine (workload, scenarios, simulator)
+│   │   ├── models/                 # Phase 8 ML Prediction Pipeline (preprocessing, train, evaluate, predict)
+│   │   ├── optimization/           # Hyperparameter tuning, model selection & dataset versioning
+│   │   ├── validation/             # Baselines, statistical & real-world validation
+│   │   ├── recommendation/         # Pareto, TOPSIS scoring & ranking constraints
+│   │   └── explainability/         # SHAP explainer
+│   └── tests/                      # Pytest suites per ML phase
 │
-├── simulation/
-│   ├── models/
-│   ├── workloads/
-│   ├── scenarios/
-│   └── runners/
+├── docs/
+│   ├── architecture/               # System design & data flow docs
+│   ├── phases/                     # Phase 1–10 specification documents
+│   └── requirements/               # Functional & non-functional requirements
 │
-├── recommendation/
-│   ├── pareto/
-│   ├── topsis/
-│   └── constraints/
-│
-├── rag/
-│   ├── ingestion/
-│   ├── chunking/
-│   ├── embeddings/
-│   ├── retrieval/
-│   └── prompts/
-│
-├── experiments/
-│   ├── monolith/
-│   ├── modular_monolith/
-│   ├── microservices/
-│   ├── database/
-│   ├── cache/
-│   ├── messaging/
-│   └── deployment/
-│
-├── models/
-│   ├── trained/
-│   ├── registry/
-│   └── metadata/
-│
-├── deployment/
-│   ├── docker/
-│   ├── aws/
-│   ├── terraform/
-│   └── k8s/
-│
-├── monitoring/
-│   ├── prometheus/
-│   └── grafana/
-│
-├── scripts/
-│   ├── data/
-│   ├── experiments/
-│   ├── training/
-│   └── deployment/
-│
-└── tests/
-    ├── integration/
-    ├── e2e/
-    ├── security/
-    └── load/
+└── infrastructure/
+    └── docker/                     # Dockerfiles for API & services
 ```
 
 ---

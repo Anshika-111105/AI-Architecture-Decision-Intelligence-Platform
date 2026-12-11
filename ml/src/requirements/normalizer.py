@@ -12,16 +12,6 @@ logger = logging.getLogger("ADIP_RequirementNormalizer")
 
 
 class RequirementNormalizer:
-    """
-    Phase 5 Lead Deliverable — Anshika (AI/ML & Intelligence Lead)
-    Implements Table 4 & Section 6.4 normalization rules from Phase 5 specification:
-      - Unit and format conversions (millions, 'k', lakh, crore, percentages)
-      - Domain mapping to controlled vocabulary (e.g. 'online shop' -> 'ecommerce')
-      - Storage standardization to Gigabytes (GB)
-      - High-availability 'nines' conversion ('four nines' -> 99.99)
-      - Read/write ratio parsing ('80/20 read/write' -> 0.8)
-      - Missing field tracking without silent invention
-    """
 
     # Domain Synonyms Map -> Controlled Vocabulary
     DOMAIN_SYNONYMS: Dict[str, str] = {
@@ -106,9 +96,6 @@ class RequirementNormalizer:
     def __init__(self):
         logger.info("RequirementNormalizer initialized successfully.")
 
-    # -------------------------------------------------------------------------
-    # Number & Scale Normalizers (millions, k, lakh, crore)
-    # -------------------------------------------------------------------------
     @staticmethod
     def normalize_number(raw: Any) -> Optional[float]:
         """
@@ -181,9 +168,6 @@ class RequirementNormalizer:
             return round(base_val / divisor, 2)
         return None
 
-    # -------------------------------------------------------------------------
-    # Currency / Budget Normalizer (INR, USD, Lakhs)
-    # -------------------------------------------------------------------------
     @classmethod
     def normalize_budget(cls, raw: Any) -> Optional[float]:
         """
@@ -201,9 +185,6 @@ class RequirementNormalizer:
         num_val = cls.normalize_number(cleaned)
         return num_val
 
-    # -------------------------------------------------------------------------
-    # Availability SLA Normalizer ('four nines', 99.99%)
-    # -------------------------------------------------------------------------
     @classmethod
     def normalize_availability(cls, raw: Any) -> Optional[float]:
         """
@@ -238,9 +219,7 @@ class RequirementNormalizer:
                 return None
         return None
 
-    # -------------------------------------------------------------------------
-    # Domain Category Normalizer ('online shop' -> 'ecommerce')
-    # -------------------------------------------------------------------------
+    
     @classmethod
     def normalize_domain(cls, raw: Any) -> Optional[str]:
         """
@@ -261,9 +240,7 @@ class RequirementNormalizer:
 
         return DomainType.OTHER.value
 
-    # -------------------------------------------------------------------------
-    # Workload Type Normalizer ('transactional', 'read-heavy')
-    # -------------------------------------------------------------------------
+    
     @classmethod
     def normalize_workload_type(cls, raw: Any) -> Optional[str]:
         """Standardizes workload profile to controlled vocabulary."""
@@ -290,9 +267,7 @@ class RequirementNormalizer:
 
         return WorkloadType.BALANCED.value
 
-    # -------------------------------------------------------------------------
-    # Data Storage Normalizer (GB canonical: TB, MB, PB -> GB)
-    # -------------------------------------------------------------------------
+    
     @classmethod
     def normalize_data_size(cls, raw: Any) -> Optional[float]:
         """Standardizes storage volume into Gigabytes (GB)."""
@@ -322,9 +297,7 @@ class RequirementNormalizer:
                 return None
         return None
 
-    # -------------------------------------------------------------------------
-    # Read/Write Ratio Normalizer ('80/20 read/write' -> 0.80)
-    # -------------------------------------------------------------------------
+
     @staticmethod
     def normalize_read_write_ratio(raw: Any) -> Optional[float]:
         """
@@ -367,9 +340,6 @@ class RequirementNormalizer:
 
         return None
 
-    # -------------------------------------------------------------------------
-    # Latency SLA Normalizer ('15ms' -> 15.0)
-    # -------------------------------------------------------------------------
     @staticmethod
     def normalize_latency_sla(raw: Any) -> Optional[float]:
         """Standardizes latency limit into milliseconds (ms)."""
@@ -392,9 +362,7 @@ class RequirementNormalizer:
                 return None
         return None
 
-    # -------------------------------------------------------------------------
-    # End-to-End Requirement Normalization Engine
-    # -------------------------------------------------------------------------
+
     @classmethod
     def normalize_requirements(
         cls,

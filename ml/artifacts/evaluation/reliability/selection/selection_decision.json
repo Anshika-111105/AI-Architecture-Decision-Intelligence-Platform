@@ -1,0 +1,48 @@
+{
+  "target_name": "reliability",
+  "target_col": "reliability_score",
+  "unit": "success_percentage [0, 100]",
+  "selection_status": "PENDING_APPROVAL",
+  "selected_model": "gradient_boosting",
+  "next_best_model": "random_forest",
+  "acceptance_status": "PENDING_TEAM_APPROVAL",
+  "primary_metric": "mae",
+  "primary_cv_mean": 1.8775,
+  "primary_cv_std": 0.6183,
+  "secondary_metrics_summary": {
+    "mae_cv_mean": 1.8775,
+    "mae_cv_std": 0.6183,
+    "rmse_cv_mean": 3.0421,
+    "rmse_cv_std": 0.99,
+    "r2_cv_mean": 0.8568,
+    "r2_cv_std": 0.0882,
+    "mape_cv_mean": 2.1141,
+    "oof_wape_pct": 1.9918,
+    "oof_smape_pct": 2.0955
+  },
+  "stability_findings": [
+    "Completed 3/3 identical grouped/temporal CV folds.",
+    "CV R² mean=0.8568 (std=0.0882, range=[0.7584, 0.9288]).",
+    "Weak segment outside_training_range='rps_above_train_max': RMSE=6.0351 success_percentage [0, 100] (>1.5x overall OOF RMSE=3.1476, n=3)."
+  ],
+  "inference_ms_per_sample": 0.115331,
+  "fit_time_sec": 0.1728,
+  "simplicity_rank": 2,
+  "explainability_compatibility": {
+    "shap_compatible": true,
+    "recommended_explainer": "shap.TreeExplainer",
+    "shap_implemented_in_repo": false,
+    "interpretability_tier": "high_tree_boosting"
+  },
+  "comparison_with_next_best": "vs random_forest: gradient_boosting showed consistent mae improvement over random_forest: mean=+0.0805 +/- 0.0927 success_percentage [0, 100] across 3/3 folds.",
+  "selection_justification": "Selected 'gradient_boosting' (lowest/parsimonious mae: mean=1.8775 success_percentage [0, 100], CV R²=0.8568 +/- 0.0882, predict=0.1153 ms/sample). Next-best comparison (vs random_forest: gradient_boosting showed consistent mae improvement over random_forest: mean=+0.0805 +/- 0.0927 success_percentage [0, 100] across 3/3 folds.).",
+  "known_limitations": [
+    "Team approval pending for practical unit / interactive latency thresholds: ['max_mae_practical', 'max_rmse_practical', 'max_inference_ms_per_sample'].",
+    "Weak segment outside_training_range='rps_above_train_max': RMSE=6.0351 success_percentage [0, 100] (>1.5x overall OOF RMSE=3.1476, n=3).",
+    "Explainability note: compatibility recorded (`shap_implemented_in_repo=False`; SHAP module is a later-phase dependency)."
+  ],
+  "final_test_status": "PENDING_FRESH_UNSEEN_DATA (EXISTING_HOLD_COMPROMISED)",
+  "final_test_metrics": null,
+  "final_test_residuals": null,
+  "final_source_test_metrics": {}
+}
