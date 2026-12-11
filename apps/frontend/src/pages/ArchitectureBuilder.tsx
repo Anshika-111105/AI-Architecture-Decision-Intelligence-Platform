@@ -14,6 +14,7 @@ import {
 } from '@xyflow/react'
 import { useMutation } from '@tanstack/react-query'
 import { api } from '../lib/api'
+import { useCurrentProject } from '../features/projects/useCurrentProject'
 import { architectureSchema } from '../types/architecture.zod'
 import ArchNodeView from '../features/architecture/ArchNodeView'
 import { buildArchitecture } from '../features/architecture/buildArchitecture'
@@ -77,6 +78,7 @@ function Select({
 }
 
 export default function ArchitectureBuilder() {
+  const { project } = useCurrentProject()
   const [draft] = useState(loadDraft)
   const [nodes, setNodes, onNodesChange] = useNodesState<ArchNode>(draft?.nodes ?? [])
   const [edges, setEdges, onEdgesChange] = useEdgesState<ArchEdge>(draft?.edges ?? [])
@@ -99,7 +101,7 @@ export default function ArchitectureBuilder() {
 
   const save = useMutation({
     mutationFn: () =>
-      api('/architectures', { method: 'POST', body: JSON.stringify({ architecture: built.architecture, graph: built.graph }) }),
+      api('/architectures', { method: 'POST', body: JSON.stringify({ project_id: project?.id, architecture: built.architecture, graph: built.graph }) }),
   })
 
   const selectedNode = selected?.type === 'node' ? nodes.find((n) => n.id === selected.id) : undefined
@@ -280,9 +282,10 @@ export default function ArchitectureBuilder() {
                 {issues.map((i) => <li key={i}>{i}</li>)}
               </ul>
             )}
-            <button type="button" disabled={issues.length > 0 || save.isPending} onClick={() => save.mutate()} className="mt-3 rounded bg-slate-900 px-4 py-2 text-white hover:bg-slate-700 disabled:opacity-50">
+            <button type="button" disabled={issues.length > 0 || !project || save.isPending} onClick={() => save.mutate()} className="mt-3 rounded bg-slate-900 px-4 py-2 text-white hover:bg-slate-700 disabled:opacity-50">
               {save.isPending ? 'Saving...' : 'Save architecture'}
             </button>
+            {!project && <p className="mt-2 text-xs text-slate-600">Create a project first to save this architecture. <Link to="/projects/new" className="underline">Create a project</Link></p>}
             {save.isError && <p role="alert" className="mt-2 text-xs text-red-600">Could not save: {save.error.message}</p>}
             {save.isSuccess && (
               <p className="mt-2 rounded border border-green-300 bg-green-50 px-3 py-2 text-xs text-green-900">

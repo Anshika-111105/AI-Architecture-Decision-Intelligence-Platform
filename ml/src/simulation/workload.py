@@ -9,7 +9,7 @@ logger = logging.getLogger("ADIP_SimulationWorkload")
 
 
 class WorkloadGenerator:
-    
+
     def __init__(self, seed: int = 42, read_write_ratio: float = 0.8, burstiness: float = 1.0):
         self.seed = seed
         self.rng = np.random.default_rng(seed)
