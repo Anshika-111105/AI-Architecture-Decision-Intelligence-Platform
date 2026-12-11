@@ -8,7 +8,7 @@ import secrets
 from functools import lru_cache
 from typing import Literal
 
-from pydantic import Field, model_validator
+from pydantic import Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 log = logging.getLogger("adip.config")
@@ -33,6 +33,16 @@ class Settings(BaseSettings):
     auto_create_tables: bool | None = None
     rate_limit_auth_per_minute: int = Field(default=10, ge=1)
     max_body_bytes: int = Field(default=1_000_000, ge=1_000)
+    # Free-text analysis runs fully offline by default. Sending user text to an LLM is opt-in
+    # and uses ADIP_OPENAI_API_KEY only (the generic OPENAI_API_KEY is deliberately ignored).
+    enable_llm_extraction: bool = False
+    openai_api_key: SecretStr | None = None
+    # Gemini API (Interactions + Embeddings) for the RAG Architecture Advisor is also opt-in
+    # and uses ADIP_GEMINI_API_KEY only (generic GEMINI_API_KEY / GOOGLE_API_KEY are ignored).
+    enable_gemini: bool = False
+    gemini_api_key: SecretStr | None = None
+    gemini_model: str = "gemini-4-hydrogen"
+    gemini_embedding_model: str = "gemini-embedding-2"
     # Reserved for caching and shared rate limits (added in a later slice).
     redis_url: str | None = None
 

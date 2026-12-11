@@ -4,7 +4,7 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation } from '@tanstack/react-query'
 import { api } from '../lib/api'
-import { useCurrentProject } from '../features/projects/useCurrentProject'
+import { useCurrentProject, type Project } from '../features/projects/useCurrentProject'
 import { DOMAINS, requirementsSchema, type RequirementsForm } from '../types/requirements.zod'
 import type { RequirementAnalysisResponse } from '../types/analysis'
 
@@ -28,7 +28,25 @@ const FIELDS: { name: NumericField; label: string; hint: string; step?: string; 
 const DOMAIN_ALIASES: Record<string, string> = { ecommerce: 'e-commerce' }
 
 export default function RequirementInput() {
-  const { project } = useCurrentProject()
+  const { project, isLoading, error } = useCurrentProject()
+  if (isLoading) return <p>Loading your project...</p>
+  if (error) return <p role="alert" className="text-red-600">Could not load your projects: {error.message}</p>
+  if (!project) {
+    return (
+      <div>
+        <h1 className="text-2xl font-semibold">Requirement Input</h1>
+        <p className="mt-2 text-slate-600">
+          Create a project first so the requirements have somewhere to live.{' '}
+          <Link to="/projects/new" className="font-medium underline">Create a project</Link>
+        </p>
+      </div>
+    )
+  }
+  // The form only mounts once the project is known, so project_id is right from the first render.
+  return <RequirementForm key={project.id} project={project} />
+}
+
+function RequirementForm({ project }: { project: Project }) {
   const [text, setText] = useState('')
   const [analysis, setAnalysis] = useState<RequirementAnalysisResponse | null>(null)
 
@@ -39,7 +57,7 @@ export default function RequirementInput() {
     formState: { errors },
   } = useForm<RequirementsForm>({
     resolver: zodResolver(requirementsSchema),
-    defaultValues: { project_id: project?.id ?? '', domain: 'e-commerce' },
+    defaultValues: { project_id: project.id, domain: 'e-commerce' },
   })
 
   const save = useMutation({
@@ -67,18 +85,6 @@ export default function RequirementInput() {
       }
     },
   })
-
-  if (!project) {
-    return (
-      <div>
-        <h1 className="text-2xl font-semibold">Requirement Input</h1>
-        <p className="mt-2 text-slate-600">
-          Create a project first so the requirements have somewhere to live.{' '}
-          <Link to="/projects/new" className="font-medium underline">Create a project</Link>
-        </p>
-      </div>
-    )
-  }
 
   return (
     <div className="max-w-3xl">

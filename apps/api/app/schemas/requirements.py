@@ -35,3 +35,8 @@ class RequirementsIn(BaseModel):
 class RequirementsOut(RequirementsIn):
     id: str
     created_at: datetime
+
+
+class AnalyzeIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    text: str = Field(min_length=3, max_length=4000)

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import DataOriginBadge from '../components/DataOriginBadge'
 import { groundedShare, numberedCitations } from '../features/advisor/citations'
 import { useAdvisor } from '../features/advisor/useAdvisor'
+import { useCurrentProject } from '../features/projects/useCurrentProject'
 
 const EXAMPLES = [
   'Why might a monolith have lower latency than microservices?',
@@ -11,13 +12,17 @@ const EXAMPLES = [
 
 export default function RagAdvisor() {
   const [question, setQuestion] = useState('')
+  const { project } = useCurrentProject()
   const ask = useAdvisor()
   const data = ask.data
   const numbered = data ? numberedCitations(data) : []
   const numberOf = (id: string) => numbered.find((n) => n.citation.id === id)?.number
 
   const submit = (q: string) => {
-    if (q.trim().length >= 3) ask.mutate(q.trim())
+    const trimmed = q.trim()
+    if (trimmed.length >= 3) {
+      ask.mutate(project ? { question: trimmed, project_id: project.id } : { question: trimmed })
+    }
   }
 
   return (
@@ -25,9 +30,19 @@ export default function RagAdvisor() {
       <div className="flex flex-wrap items-center gap-3">
         <h1 className="text-2xl font-semibold">RAG / LLM Advisor</h1>
         {data && <DataOriginBadge origin={data.data_origin} />}
+        {data?.model_version && (
+          <span className="rounded bg-slate-100 px-2 py-0.5 text-xs text-slate-700">
+            Model: {data.model_version}
+          </span>
+        )}
       </div>
       <p className="mt-2 text-sm text-slate-600">
         Ask about an architecture decision. Every statement should point to the evidence it came from; a statement with no source is marked.
+        {project && (
+          <>
+            {' '}Using project context: <strong>{project.name}</strong>.
+          </>
+        )}
       </p>
 
       <form
@@ -92,7 +107,12 @@ export default function RagAdvisor() {
               ))}
             </p>
             <p className="mt-3 text-xs text-slate-500">
-              {Math.round(groundedShare(data) * 100)}% of statements cite a source. This is a mock advisor: the answer is assembled from invented sample passages, not written by a language model.
+              {Math.round(groundedShare(data) * 100)}% of statements cite a source.{' '}
+              {data.model_version === 'mock-advisor'
+                ? 'This is a mock advisor: the answer is assembled from invented sample passages, not written by a language model.'
+                : data.model_version === 'offline-rag'
+                  ? 'Generated offline from the ADIP knowledge base (enable Gemini in backend settings for synthesized advice).'
+                  : `Synthesized with ${data.model_version ?? 'Gemini'} from retrieved ADIP evidence.`}
             </p>
           </section>
 

@@ -1,16 +1,21 @@
-# ADIP API image. Build context: apps/api (see docker-compose.yml).
+# ADIP API image. Build context: the repository root (see docker-compose.yml), because the API
+# also needs the requirement extractor from ml/src/requirements.
 FROM python:3.12-slim
 
-ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 PYTHONPATH=/srv
 WORKDIR /srv/api
 
-COPY requirements.txt .
+COPY apps/api/requirements.txt .
 RUN pip install -r requirements.txt
 
-COPY . .
+COPY apps/api/ .
+# Only the pieces of the ML package the API calls, not datasets or notebooks.
+COPY ml/__init__.py /srv/ml/__init__.py
+COPY ml/src/__init__.py /srv/ml/src/__init__.py
+COPY ml/src/requirements /srv/ml/src/requirements
 
 # Run as an unprivileged user, not root.
-RUN useradd --system --uid 10001 --no-create-home adip && chown -R adip /srv/api
+RUN useradd --system --uid 10001 --no-create-home adip && chown -R adip /srv
 USER adip
 
 EXPOSE 8000

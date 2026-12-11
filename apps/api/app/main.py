@@ -8,7 +8,7 @@ from fastapi.responses import JSONResponse
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.api.v1 import architectures, auth, projects, requirements
+from app.api.v1 import advisor, architectures, auth, predictions, projects, requirements, simulations, what_if, recommendations, explainability
 from app.core.config import get_settings
 from app.core.logging import configure_logging
 from app.core.security import hash_password
@@ -76,7 +76,7 @@ def create_app() -> FastAPI:
     def health():
         return {"status": "ok"}
 
-    for r in (auth.router, projects.router, requirements.router, architectures.router):
+    for r in (auth.router, projects.router, requirements.router, architectures.router, predictions.router, advisor.router, simulations.router, what_if.router, recommendations.router, explainability.router):
         app.include_router(r, prefix="/api/v1")
     return app
 

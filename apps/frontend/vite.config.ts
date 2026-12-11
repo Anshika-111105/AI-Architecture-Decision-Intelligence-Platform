@@ -11,7 +11,9 @@ export default defineConfig({
     // In dev, forward /api/* to the FastAPI backend (apps/api) so the browser
     // sees a single origin and we avoid CORS problems.
     proxy: {
-      '/api': 'http://localhost:8000',
+      // Match uvicorn's IPv4 bind address; on some Windows setups `localhost`
+      // resolves to ::1 while the API listens only on 127.0.0.1.
+      '/api': 'http://127.0.0.1:8000',
     },
   },
   test: {

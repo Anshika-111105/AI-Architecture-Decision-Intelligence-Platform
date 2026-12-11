@@ -5,11 +5,13 @@ import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import './index.css'
 import Layout from './components/Layout'
 import { appRoutes } from './routes'
+import Login from './pages/Login'
 import { USE_MOCKS } from './lib/api'
 
 const queryClient = new QueryClient()
 
 const router = createBrowserRouter([
+  { path: '/login', element: <Login /> },
   {
     element: <Layout />,
     children: appRoutes.map((r) => ({ path: r.path, element: r.element })),

@@ -1,9 +1,11 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { MemoryRouter } from 'react-router-dom'
 import { setupServer } from 'msw/node'
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
+import { http, HttpResponse } from 'msw'
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest'
 import { handlers } from '../mocks/handlers'
+import { resetMockProjects } from '../mocks/auth'
 import ArchitectureBuilder from './ArchitectureBuilder'
 
 // jsdom has no layout engine, so React Flow needs a few browser APIs stubbed.
@@ -31,7 +33,11 @@ Object.defineProperties(HTMLElement.prototype, {
 const server = setupServer(...handlers)
 beforeAll(() => server.listen())
 afterAll(() => server.close())
-beforeEach(() => localStorage.clear())
+beforeEach(() => {
+  localStorage.clear()
+  resetMockProjects()
+})
+afterEach(() => server.resetHandlers())
 
 function renderPage() {
   return render(
@@ -62,11 +68,36 @@ describe('ArchitectureBuilder', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Load README example' }))
     expect(screen.getByText(/1 services, database postgres, cache redis, messaging kafka, 6 nodes, 5 edges/)).toBeInTheDocument()
     const save = screen.getByRole('button', { name: 'Save architecture' })
-    expect(save).toBeEnabled() // the example fills in a default name
+    await waitFor(() => expect(save).toBeEnabled()) // the example fills in a default name; the project loads from the API
     fireEvent.change(screen.getByLabelText('Name', { selector: '#archName' }), { target: { value: '' } })
     expect(save).toBeDisabled()
     fireEvent.change(screen.getByLabelText('Name', { selector: '#archName' }), { target: { value: 'Shop v1' } })
     fireEvent.click(save)
     expect(await screen.findByText(/Architecture saved/)).toBeInTheDocument()
+  })
+
+  it('sends the current project id with the architecture', async () => {
+    let sent: Record<string, unknown> | undefined
+    server.use(http.post('/api/v1/architectures', async ({ request }) => {
+      sent = (await request.json()) as Record<string, unknown>
+      return HttpResponse.json(sent, { status: 201 })
+    }))
+    renderPage()
+    fireEvent.click(screen.getByRole('button', { name: 'Load README example' }))
+    const save = screen.getByRole('button', { name: 'Save architecture' })
+    await waitFor(() => expect(save).toBeEnabled())
+    fireEvent.click(save)
+    await screen.findByText(/Architecture saved/)
+    expect(sent?.project_id).toBe('mock-project-1')
+    expect(sent).toHaveProperty('architecture')
+    expect(sent).toHaveProperty('graph')
+  })
+
+  it('cannot save without a project, and says why', async () => {
+    server.use(http.get('/api/v1/projects', () => HttpResponse.json([])))
+    renderPage()
+    fireEvent.click(screen.getByRole('button', { name: 'Load README example' }))
+    expect(await screen.findByText(/Create a project first to save/)).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Save architecture' })).toBeDisabled()
   })
 })

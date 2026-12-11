@@ -1,9 +1,10 @@
 import { http, HttpResponse } from 'msw'
 import type { RequirementAnalysisResponse } from '../types/analysis'
+import { EXPLAIN_TARGETS, type ExplainTarget, type Scenario, type WhatIfResponse, type Weights } from '../types/proposed'
 import { mockAdvise } from './advisor'
+import { authHandlers } from './auth'
 import { MOCK_RUNS } from './experiments'
 import { MOCK_VALIDATION } from './validation'
-import { EXPLAIN_TARGETS, type ExplainTarget, type Scenario, type WhatIfResponse, type Weights } from '../types/proposed'
 import { mockExplanation } from './explanations'
 import { MOCK_PREDICTIONS } from './predictions'
 import { mockRecommend } from './recommend'
@@ -29,6 +30,7 @@ const mockAnalysis: RequirementAnalysisResponse = {
 }
 
 export const handlers = [
+  ...authHandlers,
   http.post('/api/v1/requirements/analyze', () => HttpResponse.json(mockAnalysis)),
   http.post('/api/v1/requirements', async ({ request }) =>
     HttpResponse.json(await request.json(), { status: 201 }),
@@ -62,7 +64,7 @@ export const handlers = [
   }),
 
   http.post('/api/v1/advisor', async ({ request }) => {
-    const { question } = (await request.json()) as { question?: string }
+    const { question } = (await request.json()) as { question?: string; project_id?: string }
     if (!question || question.trim().length < 3) return HttpResponse.json({ detail: 'Question is too short' }, { status: 422 })
     return HttpResponse.json(mockAdvise(question))
   }),
