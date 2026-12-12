@@ -26,7 +26,7 @@ export default function ExperimentHistory() {
     <div className="max-w-6xl">
       <h1 className="text-2xl font-semibold">Experiment History</h1>
       <p className="mt-2 text-sm text-slate-600">
-        Every training, simulation and benchmark run. Tick two runs to compare their settings and results side by side.
+        Saved simulation runs appear here. Tick two runs to compare their settings and results side by side.
       </p>
 
       <div className="mt-6 flex flex-wrap items-end gap-4">

@@ -6,14 +6,16 @@ import { chartRows, describe, residual, TARGETS } from '../features/explanations
 import { useExplanation } from '../features/explanations/useExplanation'
 import { fmtSigned } from '../features/predictions/metrics'
 import { usePredictions } from '../features/predictions/usePredictions'
+import { useCurrentProject } from '../features/projects/useCurrentProject'
 import { EXPLAIN_TARGETS, type ExplainTarget } from '../types/proposed'
 
 export default function ShapExplanation() {
+  const { project } = useCurrentProject()
   const predictions = usePredictions()
   const [arch, setArch] = useState<string>()
   const [target, setTarget] = useState<ExplainTarget>('latency_p95_ms')
   const archId = arch ?? predictions.data?.[0]?.architecture_id
-  const { data, isLoading, error } = useExplanation(archId, target)
+  const { data, isLoading, error } = useExplanation(archId, target, project?.id)
   const t = TARGETS[target]
 
   return (

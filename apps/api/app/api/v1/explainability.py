@@ -11,8 +11,16 @@ from app.services.predictions import predict_architecture
 router = APIRouter(prefix="/explanations", tags=["explanations"])
 
 @router.get("", response_model=ExplanationOut)
-def explain(architecture_id: str = Query(min_length=1, max_length=120), target: ExplainTarget = Query(), user: User = Depends(current_user), db: Session = Depends(get_db)):
-    project = _resolve_project(db, user, None)
+def explain(
+    architecture_id: str = Query(min_length=1, max_length=120),
+    target: ExplainTarget = Query(),
+    project_id: str | None = Query(default=None, min_length=1, max_length=36),
+    user: User = Depends(current_user),
+    db: Session = Depends(get_db),
+):
+    # Keep the lookup scoped to the same project as the prediction list. Without
+    # project_id, the latest project remains the fallback for older clients.
+    project = _resolve_project(db, user, project_id)
     if project is None:
         raise HTTPException(404, "Architecture not found")
     arch = db.scalars(select(Architecture).where(Architecture.project_id == project.id, Architecture.name == architecture_id).options(selectinload(Architecture.nodes), selectinload(Architecture.edges))).first()

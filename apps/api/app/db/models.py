@@ -80,6 +80,21 @@ class ArchitectureEdge(Base):
     communication: Mapped[str] = mapped_column(String(40), default="HTTP")
 
 
+class ExperimentRun(Base):
+    """Persist completed simulation runs for the Experiment History view."""
+    __tablename__ = "experiment_runs"
+    __table_args__ = (Index("ix_experiment_runs_project_started", "project_id", "started_at"),)
+    id: Mapped[str] = mapped_column(String(160), primary_key=True, default=new_id)
+    project_id: Mapped[str] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"), index=True)
+    name: Mapped[str] = mapped_column(String(200))
+    kind: Mapped[str] = mapped_column(String(20), default="simulation")
+    status: Mapped[str] = mapped_column(String(20), default="finished")
+    started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+    params: Mapped[dict] = mapped_column(JSON)
+    metrics: Mapped[dict] = mapped_column(JSON)
+    data_origin: Mapped[str] = mapped_column(String(20), default="simulated")
+
+
 class AuditLog(Base):
     """Append-only record of who did what. The API never updates or deletes rows here."""
     __tablename__ = "audit_log"

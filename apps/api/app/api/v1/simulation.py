@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 from app.api.deps import current_user
 from app.core.audit import audit
 from app.core.ml_bridge import get_simulator, load_ml_inputs
-from app.db.models import User
+from app.db.models import ExperimentRun, User
 from app.db.session import get_db
 from ml.src.simulation.schemas import ScenarioType, SimulationRunConfig
 
@@ -41,5 +41,24 @@ def run_simulation(
         growth_rate=body.growth_rate,
     )
     result = get_simulator().run(architecture=ml_arch, requirements=ml_reqs, config=cfg)
+    db.add(ExperimentRun(
+        id=result.run_id,
+        project_id=body.project_id,
+        name=f"{result.scenario} — {result.architecture_id}",
+        kind="simulation",
+        status="finished",
+        params={
+            "project_id": body.project_id,
+            "architecture_id": body.architecture_id,
+            "scenario": body.scenario_type.value,
+            "duration_sec": body.duration_sec,
+            "replications": body.replications,
+            "random_seed": body.random_seed,
+            "spike_multiplier": body.spike_multiplier,
+            "growth_rate": body.growth_rate,
+        },
+        metrics=result.metrics,
+        data_origin="simulated",
+    ))
     audit(db, request, "simulation.run", user_id=user.id, resource_type="architecture", resource_id=body.architecture_id)
     return result.model_dump()
