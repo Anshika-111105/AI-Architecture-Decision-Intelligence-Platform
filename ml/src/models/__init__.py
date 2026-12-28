@@ -1,10 +1,12 @@
 from ml.src.models.preprocessing import (
+    FEATURE_SCHEMA_VERSION,
     PHASE8_TARGETS,
     TARGET_COLUMN_MAP,
     TARGET_DEFINITIONS,
     compute_derived_targets,
     assert_no_target_leakage,
     build_feature_preprocessor,
+    get_feature_pipeline_spec,
     generate_benchmark_dataset,
     load_approved_dataset,
     prepare_grouped_splits,
@@ -59,14 +61,17 @@ from ml.src.models.phase8_pipeline import (
     Phase8EvaluationReport,
     Phase8EvaluationPipeline,
 )
+from ml.src.models.lifecycle import validate_model_artifact
 
 __all__ = [
+    "FEATURE_SCHEMA_VERSION",
     "PHASE8_TARGETS",
     "TARGET_COLUMN_MAP",
     "TARGET_DEFINITIONS",
     "compute_derived_targets",
     "assert_no_target_leakage",
     "build_feature_preprocessor",
+    "get_feature_pipeline_spec",
     "generate_benchmark_dataset",
     "load_approved_dataset",
     "prepare_grouped_splits",
@@ -81,6 +86,7 @@ __all__ = [
     "evaluate_all_targets",
     "select_champion_per_target",
     "ArchitecturePredictor",
+    "validate_model_artifact",
     "SplitScenario",
     "DatasetStructureInspection",
     "OverlapSummary",

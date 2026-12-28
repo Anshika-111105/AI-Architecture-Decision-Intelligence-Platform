@@ -20,6 +20,8 @@ from ml.src.data.split import ArchitectureDataSplitter
 
 logger = logging.getLogger("ADIP_Phase8_Preprocessing")
 
+FEATURE_SCHEMA_VERSION = "1.0.0"
+
 # Canonical 7 targets for Phase 8 (Table 5 & Table 8)
 PHASE8_TARGETS: List[str] = [
     "latency",      # p99 latency (ms)
@@ -286,3 +288,23 @@ def prepare_grouped_splits(
         random_state=random_state,
     )
     return splitter.group_split_by_architecture(df, group_col="architecture_id")
+
+
+def get_feature_pipeline_spec() -> Dict[str, Any]:
+    """
+    Phase 11 Deliverable (Feature Pipeline):
+    Returns a versioned, JSON-serializable feature schema and encoding specification
+    so models and preprocessing are registered and validated together as a unit.
+    """
+    num_cols = BASE_NUMERICAL_FEATURES + GRAPH_TOPOLOGY_FEATURES + INTERACTION_FEATURES
+    return {
+        "feature_schema_version": FEATURE_SCHEMA_VERSION,
+        "all_feature_columns": list(ALL_FEATURE_COLUMNS),
+        "feature_count": len(ALL_FEATURE_COLUMNS),
+        "categorical_features": {k: list(v) for k, v in CATEGORICAL_FEATURES.items()},
+        "numerical_features": list(num_cols),
+        "targets": list(PHASE8_TARGETS),
+        "target_column_map": dict(TARGET_COLUMN_MAP),
+        "target_definitions": dict(TARGET_DEFINITIONS),
+        "forbidden_outcome_features": sorted(FORBIDDEN_OUTCOME_FEATURES),
+    }
