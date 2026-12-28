@@ -14,11 +14,14 @@ from sklearn.pipeline import Pipeline
 from xgboost import XGBRegressor
 
 from ml.src.features.feature_registry import ALL_FEATURE_COLUMNS
+from ml.src.optimization.dataset_versioning import DatasetVersionManager
 from ml.src.models.preprocessing import (
+    FEATURE_SCHEMA_VERSION,
     PHASE8_TARGETS,
     TARGET_COLUMN_MAP,
     assert_no_target_leakage,
     build_feature_preprocessor,
+    get_feature_pipeline_spec,
 )
 
 logger = logging.getLogger("ADIP_Phase8_Train")
@@ -70,23 +73,46 @@ def _log_mlflow_run(
     model_name: str,
     cv_metrics: Dict[str, float],
     dataset_rows: int,
+    pipeline: Optional[Pipeline] = None,
+    dataset_version: Optional[str] = None,
+    random_state: int = 42,
     tracking_uri: Optional[str] = None,
+    experiment_name: str = "ADIP_Phase11_Model_Lifecycle",
+    register_model: bool = False,
 ) -> Optional[str]:
-    """Logs training parameters and CV metrics to MLflow safely."""
+    """
+    Logs training parameters, CV metrics, unified model+preprocessing pipeline artifact,
+    and versioned feature schema to MLflow (Phase 11).
+    """
     try:
         import mlflow
+        import mlflow.sklearn
 
         if tracking_uri:
             mlflow.set_tracking_uri(tracking_uri)
-        mlflow.set_experiment("ADIP_Phase8_ML_Prediction")
+        mlflow.set_experiment(experiment_name)
         with mlflow.start_run(run_name=f"{target_name}__{model_name}") as run:
             mlflow.log_params({
                 "target": target_name,
                 "model_type": model_name,
                 "train_rows": dataset_rows,
                 "feature_count": len(ALL_FEATURE_COLUMNS),
+                "feature_schema_version": FEATURE_SCHEMA_VERSION,
+                "dataset_version": dataset_version or "unversioned",
+                "random_state": random_state,
             })
             mlflow.log_metrics(cv_metrics)
+            mlflow.log_dict(get_feature_pipeline_spec(), "feature_schema.json")
+
+            if pipeline is not None:
+                reg_name = f"adip_{target_name}" if register_model else None
+                mlflow.sklearn.log_model(
+                    sk_model=pipeline,
+                    artifact_path="model",
+                    serialization_format="cloudpickle",
+                    registered_model_name=reg_name,
+                )
+
             return run.info.run_id
     except Exception as exc:
         logger.warning(f"MLflow logging skipped for {target_name}/{model_name}: {exc}")
@@ -120,6 +146,7 @@ def train_target_models(
     unique_groups = len(np.unique(groups))
     n_splits = min(cv_folds, max(2, unique_groups))
     gkf = GroupKFold(n_splits=n_splits)
+    dataset_version = DatasetVersionManager.compute_dataframe_hash(train_df)[:12]
 
     candidates = get_model_candidates(random_state=random_state, fast_mode=fast_mode)
     if models_to_train is not None:
@@ -160,6 +187,9 @@ def train_target_models(
                 model_name=model_name,
                 cv_metrics={"cv_mae": cv_mae, "cv_rmse": cv_rmse, "cv_r2": cv_r2},
                 dataset_rows=len(train_df),
+                pipeline=pipe,
+                dataset_version=dataset_version,
+                random_state=random_state,
                 tracking_uri=mlflow_tracking_uri,
             )
 
@@ -217,14 +247,25 @@ def save_trained_models(
     models_by_target: Dict[str, Dict[str, Pipeline]],
     champion_map: Dict[str, str],
     artifact_dir: str = "ml/artifacts/phase8_models",
+    dataset_version: Optional[str] = None,
 ) -> Path:
     """
-    Serializes trained pipelines and champion manifest to disk for predict.py.
+    Serializes trained pipelines, versioned feature schema, and champion manifest
+    to disk for Phase 11/12 model registration and predict.py.
     """
     out_dir = Path(artifact_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    manifest: Dict[str, Any] = {"champions": champion_map, "models": {}}
+    schema_path = out_dir / "feature_schema.json"
+    schema_path.write_text(json.dumps(get_feature_pipeline_spec(), indent=2), encoding="utf-8")
+
+    manifest: Dict[str, Any] = {
+        "feature_schema_version": FEATURE_SCHEMA_VERSION,
+        "dataset_version": dataset_version or "unversioned",
+        "feature_schema_path": str(schema_path),
+        "champions": champion_map,
+        "models": {},
+    }
     for tgt, model_dict in models_by_target.items():
         tgt_dir = out_dir / tgt
         tgt_dir.mkdir(parents=True, exist_ok=True)
@@ -236,5 +277,5 @@ def save_trained_models(
 
     manifest_path = out_dir / "manifest.json"
     manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
-    logger.info(f"Saved trained models & manifest to {out_dir}")
+    logger.info(f"Saved trained models, feature schema & manifest to {out_dir}")
     return manifest_path
